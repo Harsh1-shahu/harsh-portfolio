@@ -1,0 +1,107 @@
+
+import { ArrowDown } from 'lucide-react'
+
+export default function Intro() {
+  return (
+    <section className="intro-section paper-section">
+
+      {/* Section Heading */}
+      <p className="eyebrow reveal">
+        <span className="red-line" />
+        A LITTLE ABOUT WHAT I DO
+      </p>
+
+      <div className="intro-layout">
+
+        {/* Introduction Content */}
+        <div className="intro-content">
+
+          <h2 className="intro-statement reveal">
+            I build interfaces that feel{' '}
+            <span>effortless</span> and systems that
+            work <span>beautifully</span> behind
+            the scenes.
+          </h2>
+
+          <p className="intro-description reveal">
+            I'm a Full-Stack MERN Developer based
+            in Nagpur, India, passionate about
+            building responsive, interactive and
+            scalable web applications using
+            modern technologies.
+          </p>
+
+          <div className="intro-availability reveal">
+            <span className="status-dot" />
+            AVAILABLE FOR WORK
+          </div>
+
+        </div>
+
+        {/* Animated Profile Section */}
+        <div className="intro-profile reveal">
+
+          <div className="profile-visual">
+
+            {/* Animated Background Grid */}
+            <div className="profile-grid" />
+
+            {/* Rotating Rings */}
+            <div className="profile-ring ring-outer" />
+            <div className="profile-ring ring-inner" />
+
+            {/* Animated Background Particles */}
+            <div className="profile-particle particle-1" />
+            <div className="profile-particle particle-2" />
+            <div className="profile-particle particle-3" />
+            <div className="profile-particle particle-4" />
+
+            {/* Decorative Frame */}
+            <span className="profile-corner corner-tl" />
+            <span className="profile-corner corner-tr" />
+            <span className="profile-corner corner-bl" />
+            <span className="profile-corner corner-br" />
+
+            {/* Profile Image */}
+            <div className="profile-image-wrapper">
+
+              <img
+                src="/src/Assets/Profile.png"
+                alt="Harsh Shahu, Full-Stack Developer"
+                className="profile-image"
+                loading="lazy"
+                decoding="async"
+              />
+
+            </div>
+
+          </div>
+
+          {/* Profile Information */}
+          <div className="profile-caption">
+
+            <h3>Harsh Shahu<span>.</span></h3>
+
+            <p>FULL-STACK / MERN DEVELOPER</p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      {/* Existing Section Footer */}
+      <div className="intro-foot reveal">
+
+        <span>DESIGN-MINDED DEVELOPMENT</span>
+
+        <span>
+          SCROLL TO EXPLORE
+          <ArrowDown size={14} />
+        </span>
+
+      </div>
+
+    </section>
+  )
+}

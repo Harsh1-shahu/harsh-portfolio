@@ -1,0 +1,32 @@
+export const projects = [
+  {
+    number: '01',
+    name: 'Aquascapes',
+    type: 'Business website · Admin dashboard · AI features',
+    stack: 'React / Vite / Tailwind / Node / MongoDB',
+    image: 'https://images.unsplash.com/photo-1518005020951-eccf55f2e16a?auto=format&fit=crop&w=1400&q=85',
+    className: 'project-wide',
+    url: 'https://aquascapes-official.netlify.app',
+    description: 'A full-stack platform with product management, admin authentication, Cloudinary uploads, enquiry flows and AI-powered 3D product generation.',
+  },
+  {
+    number: '02',
+    name: 'Dream Asia Water Park',
+    type: 'Experience-led website',
+    stack: 'React / Tailwind CSS / JavaScript / API',
+    image: 'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1100&q=85',
+    className: 'project-tall',
+    url: '#contact',
+    description: 'A responsive water park website focused on clear information, engaging visuals and smooth interactions.',
+  },
+  {
+    number: '03',
+    name: 'Bsmart E-commerce',
+    type: 'Online shopping experience',
+    stack: 'React / Bootstrap / REST API / Context',
+    image: 'https://images.unsplash.com/photo-155674.2049-0cfed4f6a45d?auto=format&fit=crop&w=1100&q=85',
+    className: 'project-tall project-offset',
+    url: '#contact',
+    description: 'A storefront interface with reusable components, API-driven product data and shared application state.',
+  },
+]

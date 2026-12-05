@@ -1,0 +1,53 @@
+import { useEffect } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Lenis from 'lenis'
+
+gsap.registerPlugin(ScrollTrigger)
+
+// All page animations and smooth scrolling are managed here.
+export default function usePortfolioAnimations(root) {
+  useEffect(() => {
+    const lenis = new Lenis({ duration: 1.15, smoothWheel: true, wheelMultiplier: 0.9 })
+    lenis.on('scroll', ScrollTrigger.update)
+    const raf = (time) => { lenis.raf(time * 1000) }
+    gsap.ticker.add(raf)
+    gsap.ticker.lagSmoothing(0)
+
+    const ctx = gsap.context(() => {
+      gsap.from('.hero-kicker, .hero-title, .hero-bottom', {
+        y: 42, opacity: 0, duration: 1.05, stagger: 0.14, ease: 'power3.out', delay: 0.2
+      })
+      gsap.to('.hero-orbit', {
+        yPercent: -14, rotate: 12, ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 }
+      })
+      gsap.utils.toArray('.reveal').forEach((el) => {
+        gsap.fromTo(el, { y: 48, opacity: 0 }, {
+          y: 0, opacity: 1, duration: 0.9, ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 86%', once: true }
+        })
+      })
+      gsap.utils.toArray('.project-card').forEach((el, i) => {
+        gsap.fromTo(el, { y: 70, opacity: 0 }, {
+          y: 0, opacity: 1, duration: 1, delay: i * 0.08, ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+        })
+      })
+      gsap.to('.about-photo img', {
+        yPercent: 12, ease: 'none',
+        scrollTrigger: { trigger: '.about-section', start: 'top bottom', end: 'bottom top', scrub: 1 }
+      })
+      gsap.from('.skill-row', {
+        x: -36, opacity: 0, stagger: 0.12, duration: 0.75, ease: 'power2.out',
+        scrollTrigger: { trigger: '.skills-list', start: 'top 78%', once: true }
+      })
+    }, root)
+
+    return () => {
+      ctx.revert()
+      gsap.ticker.remove(raf)
+      lenis.destroy()
+    }
+  }, [root])
+}

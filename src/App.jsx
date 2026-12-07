@@ -8,6 +8,7 @@ import About from './components/About'
 import Experience from './components/Experience'
 import Footer from './components/Footer'
 import usePortfolioAnimations from './hooks/usePortfolioAnimations'
+import Resume from './components/Resume'
 
 export default function App() {
   const root = useRef(null)
@@ -22,6 +23,7 @@ export default function App() {
         <Work />
         <Skills />
         <About />
+        <Resume />
         <Experience />
       </main>
       <Footer />

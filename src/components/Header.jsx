@@ -10,6 +10,7 @@ import {
   Mail,
   ArrowUpRight,
   ArrowDownRight,
+  FileText,
 } from 'lucide-react'
 
 // Navigation configuration
@@ -31,6 +32,12 @@ const menus = [
     id: 'about',
     icon: UserRound,
     description: 'Get to know me',
+  },
+  {
+    label: 'Resume',
+    id: 'resume',
+    icon: FileText,
+    description: 'View & download my CV',
   },
   {
     label: 'Contact',
@@ -224,7 +231,7 @@ export default function Header() {
         {/* Mobile Menu Heading */}
         <div className="mobile-nav-heading">
           <span>EXPLORE PORTFOLIO</span>
-          <span>01 — 04</span>
+          <span>01 — {String(menus.length).padStart(2, '0')}</span>
         </div>
 
         {/* Navigation Items */}

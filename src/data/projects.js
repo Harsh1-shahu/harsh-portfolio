@@ -1,4 +1,8 @@
 import aquascapesImage from '../Assets/bg-outdoor.jpg'
+import aquaHome from '../Assets/HomePageShowcase.png'
+import aquaProducts from '../Assets/EquipmentPageShowcase.png'
+import aquaAbout from '../Assets/AboutPageShowcase.png'
+
 
 export const projects = [
   // ==========================================
@@ -18,7 +22,20 @@ export const projects = [
 
     image: aquascapesImage,
 
-    screenshots: [],
+    screenshots: [
+      {
+        src: aquaHome,
+        label: 'Homepage Hero Section',
+      },
+      {
+        src: aquaProducts,
+        label: 'Equipment Listing Section',
+      },
+      {
+        src: aquaAbout,
+        label: 'About Section',
+      },
+    ],
 
     features: [
       'Public-facing product website',

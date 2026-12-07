@@ -831,7 +831,7 @@ button {
     right: 7vw;
   }
   .intro-section {
-    padding: 105px 7vw 90px;
+    padding: 90px 7vw 0px;
   }
   .intro-statement {
     font-size: clamp(38px,10vw,58px);

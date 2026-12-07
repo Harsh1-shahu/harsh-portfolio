@@ -40,7 +40,7 @@ button.professional-visual { padding: 0; font: inherit; }
 .pd-thumbnails .pd-empty { padding: 0; }
 .pd-thumbnails .pd-empty svg { width: 16px; }
 .pd-thumbnails .pd-empty p, .pd-thumbnails .pd-empty small { display: none; }
-.pd-details { min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 58px clamp(23px, 3vw, 44px) 38px; scrollbar-width: thin; scrollbar-color: #b7b3aa transparent; }
+.pd-details { min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 40px clamp(20px, 2vw, 40px) 30px; scrollbar-width: thin; scrollbar-color: #b7b3aa transparent; }
 .pd-eyebrow { margin: 0 0 17px; color: var(--accent-on-light, #bd3027); font: 600 11px 'DM Mono', monospace; letter-spacing: .09em; }
 .pd-details h2 { font-size: clamp(34px, 4vw, 57px); line-height: 1.04; letter-spacing: -.065em; font-weight: 800; margin: 0 0 10px; overflow-wrap: anywhere; }
 .pd-details h2 span { color: #bd3027; }

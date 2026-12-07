@@ -1,32 +1,63 @@
+import aquascapesImage from '../Assets/bg-outdoor.jpg'
+
 export const projects = [
   {
     number: '01',
+    category: 'personal',
     name: 'Aquascapes',
     type: 'Business website · Admin dashboard · AI features',
+
+    role: 'Full-Stack Developer',
+
     stack: 'React / Vite / Tailwind / Node / MongoDB',
-    image: 'https://images.unsplash.com/photo-1518005020951-eccf55f2e16a?auto=format&fit=crop&w=1400&q=85',
+
+    image: aquascapesImage,
+
     className: 'project-wide',
+
     url: 'https://aquascapes-official.netlify.app',
-    description: 'A full-stack platform with product management, admin authentication, Cloudinary uploads, enquiry flows and AI-powered 3D product generation.',
+
+    description:
+      'An independently developed full-stack platform with product management, admin authentication, Cloudinary uploads, enquiry flows and AI-powered 3D product generation.',
   },
+
   {
     number: '02',
-    name: 'Dream Asia Water Park',
-    type: 'Experience-led website',
+    category: 'professional',
+    name: 'Water Park Website',
+    type: 'Tourism & Entertainment',
+
+    company: 'NJ Softtech',
+    role: 'Frontend Developer',
+
     stack: 'React / Tailwind CSS / JavaScript / API',
-    image: 'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1100&q=85',
-    className: 'project-tall',
-    url: '#contact',
-    description: 'A responsive water park website focused on clear information, engaging visuals and smooth interactions.',
+
+    image: null,
+    url: null,
+
+    contribution:
+      'Responsive frontend development, reusable React components, API integration and interactive user interfaces.',
+
+    description:
+      'Contributed to the development of a responsive water park website as part of my professional experience at NJ Softtech.',
   },
+
   {
     number: '03',
-    name: 'Bsmart E-commerce',
-    type: 'Online shopping experience',
+    category: 'professional',
+    name: 'E-commerce Website',
+    type: 'Online Shopping Platform',
+
+    company: 'NJ Softtech',
+    role: 'Frontend Developer',
+
     stack: 'React / Bootstrap / REST API / Context',
-    image: 'https://images.unsplash.com/photo-155674.2049-0cfed4f6a45d?auto=format&fit=crop&w=1100&q=85',
-    className: 'project-tall project-offset',
-    url: '#contact',
-    description: 'A storefront interface with reusable components, API-driven product data and shared application state.',
+
+    contribution:
+      'Storefront development, reusable UI components, API-driven product data and shared application state management.',
+
+    description:
+      'Contributed to an e-commerce platform focused on responsive design, product presentation and user experience.',
   },
 ]
+

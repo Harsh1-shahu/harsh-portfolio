@@ -1,5 +1,6 @@
-
 import { ArrowDown } from 'lucide-react'
+import IntroMarquee from './IntroMarquee'
+import profileImage from '../Assets/Profile.png'
 
 export default function Intro() {
   return (
@@ -66,7 +67,7 @@ export default function Intro() {
             <div className="profile-image-wrapper">
 
               <img
-                src="/src/Assets/Profile.png"
+                src={profileImage}
                 alt="Harsh Shahu, Full-Stack Developer"
                 className="profile-image"
                 loading="lazy"
@@ -101,6 +102,9 @@ export default function Intro() {
         </span>
 
       </div>
+
+      {/* Infinite Running Information Slider */}
+      <IntroMarquee />
 
     </section>
   )

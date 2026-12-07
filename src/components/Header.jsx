@@ -52,6 +52,11 @@ export default function Header() {
 
   const [activeMenu, setActiveMenu] = useState('')
 
+  // Header background based on scroll position
+  const [isScrolled, setIsScrolled] = useState(
+    () => window.scrollY >= 60
+  )
+
   const menuButtonRef = useRef(null)
 
   // Close mobile menu on navigation
@@ -73,6 +78,14 @@ export default function Header() {
     let animationFrame = null
 
     const updateActiveSection = () => {
+
+      // Switch header theme after scrolling 60px
+      const scrolled = window.scrollY >= 60
+
+      setIsScrolled((previous) =>
+        previous === scrolled ? previous : scrolled
+      )
+
       const header = document.querySelector('.site-header')
 
       const headerHeight = header?.offsetHeight || 76
@@ -199,7 +212,10 @@ export default function Header() {
   }, [])
 
   return (
-    <header className="site-header">
+    <header
+      className={`site-header ${isScrolled ? 'header-light' : 'header-dark'
+        }`}
+    >
 
       {/* Brand Logo */}
       <a

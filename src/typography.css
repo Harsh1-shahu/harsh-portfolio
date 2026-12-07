@@ -4334,3 +4334,158 @@ body {
     transform: none !important;
   }
 }
+
+
+/* =========================================
+   ANIMATED DARK TO LIGHT HEADER
+========================================= */
+
+.site-header {
+  transition:
+    background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.4s ease,
+    border-color 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+/* =========================================
+   INITIAL DARK HEADER
+========================================= */
+
+.site-header.header-dark {
+  --ink: #f0eee6;
+  --paper: #11110f;
+  --muted: #aaa79e;
+  --nav-accent: #ef493d;
+
+  background-color: rgba(17, 17, 15, 0.97);
+  color: #f0eee6;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  box-shadow: none;
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* =========================================
+   LIGHT HEADER AFTER SCROLL
+========================================= */
+
+.site-header.header-light {
+  background-color: rgba(240, 238, 230, 0.94);
+  color: var(--ink);
+
+  border-bottom: 1px solid rgba(23, 23, 21, 0.10);
+
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* =========================================
+   SMOOTH TEXT COLOR TRANSITION
+========================================= */
+
+.site-header .brand,
+.site-header .header-availability,
+.site-header .nav-label,
+.site-header .nav-icon,
+.site-header .nav-arrow,
+.site-header .nav-description,
+.site-header .mobile-menu {
+  transition: color 0.4s ease;
+}
+
+/* Logo */
+.site-header .brand {
+  color: var(--ink);
+}
+
+/* Keep the red logo dot */
+.site-header .brand span {
+  color: #ef493d;
+}
+
+/* Available for work */
+.site-header .header-availability {
+  color: var(--ink);
+}
+
+/* Hamburger and close icon */
+.site-header .mobile-menu {
+  color: var(--ink);
+}
+
+/* =========================================
+   DARK MOBILE NAVIGATION
+========================================= */
+
+@media (max-width: 640px) {
+
+  .site-header.header-dark .nav-links {
+    background: #11110f;
+
+    border-top-color: #ef493d;
+    border-bottom-color: #ef493d;
+
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+  }
+
+  .site-header.header-dark .nav-links .nav-item {
+    border-bottom-color: rgba(255, 255, 255, 0.09);
+  }
+
+  .site-header.header-dark .nav-links .nav-item.active {
+    background: rgba(239, 73, 61, 0.10);
+  }
+
+  .site-header.header-dark .nav-description {
+    color: #aaa79e;
+  }
+
+  .site-header.header-dark .nav-arrow {
+    color: #aaa79e;
+  }
+
+  .site-header.header-dark .nav-item.active .nav-arrow {
+    color: #ef493d;
+  }
+
+  /* Preserve existing mobile drawer animation */
+
+  .site-header .nav-links {
+    transition:
+      clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.3s ease,
+      background-color 0.5s ease,
+      visibility 0s linear 0.45s;
+  }
+
+  .site-header .nav-links.nav-open {
+    transition:
+      clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.3s ease,
+      background-color 0.5s ease,
+      visibility 0s;
+  }
+
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .site-header,
+  .site-header .brand,
+  .site-header .nav-label,
+  .site-header .header-availability,
+  .site-header .mobile-menu {
+    transition: none;
+  }
+
+}

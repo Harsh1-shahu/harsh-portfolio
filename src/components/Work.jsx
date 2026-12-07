@@ -1,3 +1,4 @@
+import { useState, useCallback } from 'react'
 
 import {
   ArrowUpRight,
@@ -10,8 +11,11 @@ import { profile } from '../data/profile'
 import { projects } from '../data/projects'
 import ProjectCard from './ProjectCard'
 import ProfessionalProjectCard from './ProfessionalProjectCard'
+import ProjectDetailsModal from '../Models/ProjectDetailsModal'
 
 export default function Work() {
+  const [selectedProject, setSelectedProject] = useState(null)
+  const closeProject = useCallback(() => setSelectedProject(null), [])
 
   // Separate personal and professional projects
   const personalProjects = projects.filter(
@@ -90,6 +94,7 @@ export default function Work() {
               <ProjectCard
                 key={project.number}
                 project={project}
+                onOpen={() => setSelectedProject(project)}
               />
             ))}
 
@@ -138,6 +143,7 @@ export default function Work() {
               <ProfessionalProjectCard
                 key={project.number}
                 project={project}
+                onOpen={() => setSelectedProject(project)}
               />
             ))}
 
@@ -175,6 +181,14 @@ export default function Work() {
         </a>
 
       </p>
+
+      {selectedProject && (
+        <ProjectDetailsModal
+          key={selectedProject.number}
+          project={selectedProject}
+          onClose={closeProject}
+        />
+      )}
 
     </section>
   )

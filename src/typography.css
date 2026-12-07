@@ -4277,3 +4277,60 @@ body {
   }
 }
 
+
+/* =========================================
+   CURVED PARALLAX FOOTER REVEAL
+   Experience → Contact + Footer
+========================================= */
+
+.footer-reveal {
+  position: relative;
+  isolation: isolate;
+  background: var(--dark);
+  color: var(--paper);
+}
+
+.footer-reveal-content {
+  position: relative;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-layout {
+    --footer-reveal-overlap: clamp(44px, 7vw, 112px);
+  }
+
+  /* Curve the existing gradient itself for a seamless transition. */
+  .portfolio-layout > main > .experience-section {
+    --footer-curve-progress: 1;
+    position: relative;
+    z-index: 2;
+    border-bottom-left-radius: 50% calc(var(--footer-reveal-overlap) * var(--footer-curve-progress));
+    border-bottom-right-radius: 50% calc(var(--footer-reveal-overlap) * var(--footer-curve-progress));
+  }
+
+  /* Place the dark footer underneath the curved Experience section. */
+  .footer-reveal {
+    z-index: 1;
+    margin-top: calc(-1 * var(--footer-reveal-overlap));
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .footer-reveal-content {
+    padding-top: var(--footer-reveal-overlap);
+    will-change: transform;
+  }
+}
+
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .portfolio-layout {
+    --footer-reveal-overlap: clamp(28px, 8vw, 48px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-reveal-content {
+    transform: none !important;
+  }
+}

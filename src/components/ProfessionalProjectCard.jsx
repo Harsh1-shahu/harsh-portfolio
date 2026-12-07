@@ -13,17 +13,13 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-export default function ProfessionalProjectCard({ project }) {
+export default function ProfessionalProjectCard({ project, onOpen }) {
   const cardRef = useRef(null)
 
   const [failedImage, setFailedImage] = useState(null)
 
   const hasImage =
     Boolean(project.image) && failedImage !== project.image
-
-  const hasLink =
-    typeof project.url === 'string' &&
-    /^https?:\/\//i.test(project.url)
 
   // ==========================================
   // SCROLL BASED ENTRANCE ANIMATION
@@ -66,19 +62,6 @@ export default function ProfessionalProjectCard({ project }) {
     return () => mm.revert()
   }, [])
 
-  // Image is clickable only when a public link is available
-
-  const VisualTag = hasLink ? 'a' : 'div'
-
-  const visualProps = hasLink
-    ? {
-        href: project.url,
-        target: '_blank',
-        rel: 'noopener noreferrer',
-        'aria-label': `Visit ${project.name}`,
-      }
-    : {}
-
   return (
     <article
       ref={cardRef}
@@ -89,9 +72,12 @@ export default function ProfessionalProjectCard({ project }) {
           PROJECT VISUAL
       ==================================== */}
 
-      <VisualTag
-        className="professional-visual"
-        {...visualProps}
+      <button
+        type="button"
+        className="professional-visual project-modal-trigger"
+        onClick={onOpen}
+        aria-label={`View ${project.name} project details`}
+        aria-haspopup="dialog"
       >
 
         {/* Project Screenshot */}
@@ -143,19 +129,17 @@ export default function ProfessionalProjectCard({ project }) {
           PROFESSIONAL PROJECT
         </span>
 
-        {/* External Link Arrow */}
-        {hasLink && (
-          <span className="professional-visual-arrow">
-            <ArrowUpRight size={23} />
-          </span>
-        )}
+        {/* Project details arrow */}
+        <span className="professional-visual-arrow">
+          <ArrowUpRight size={23} />
+        </span>
 
         {/* Bottom Image Label */}
         <span className="professional-visual-caption">
           SELECTED WORK — {project.number}
         </span>
 
-      </VisualTag>
+      </button>
 
       {/* ====================================
           PROJECT INFORMATION
@@ -171,21 +155,19 @@ export default function ProfessionalProjectCard({ project }) {
         <div className="professional-title-row">
 
           <div>
-            <h3>{project.name}</h3>
+            <h3><button type="button" className="project-title-trigger" onClick={onOpen} aria-haspopup="dialog">{project.name}</button></h3>
             <p>{project.type}</p>
           </div>
 
-          {hasLink && (
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="professional-live-link"
-              aria-label={`Visit ${project.name}`}
-            >
-              <ArrowUpRight size={22} />
-            </a>
-          )}
+          <button
+            type="button"
+            className="professional-live-link project-modal-trigger"
+            onClick={onOpen}
+            aria-haspopup="dialog"
+            aria-label={`View ${project.name} project details`}
+          >
+            <ArrowUpRight size={22} />
+          </button>
 
         </div>
 

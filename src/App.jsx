@@ -6,7 +6,6 @@ import Work from './components/Work'
 import Skills from './components/Skills'
 import About from './components/About'
 import Experience from './components/Experience'
-import Contact from './components/Contact'
 import Footer from './components/Footer'
 import usePortfolioAnimations from './hooks/usePortfolioAnimations'
 
@@ -15,7 +14,7 @@ export default function App() {
   usePortfolioAnimations(root)
 
   return (
-    <div ref={root}>
+    <div ref={root} className="portfolio-layout">
       <Header />
       <main id="top">
         <Hero />
@@ -24,7 +23,6 @@ export default function App() {
         <Skills />
         <About />
         <Experience />
-        <Contact />
       </main>
       <Footer />
     </div>

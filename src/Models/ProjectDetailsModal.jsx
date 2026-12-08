@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ImageOff, X, LockKeyhole } from 'lucide-react'
 import gsap from 'gsap'
@@ -31,6 +31,28 @@ export default function ProjectDetailsModal({ project, onClose }) {
   const professional = project.category === 'professional'
   const hasLink = typeof project.url === 'string' && /^https?:\/\//i.test(project.url)
   const tech = (project.stack || '').split('/').map((item) => item.trim()).filter(Boolean)
+
+  // ==========================================
+  // AUTO IMAGE SLIDER - EVERY 3 SECONDS
+  // ==========================================
+
+  useEffect(() => {
+    if (total <= 1 || closingRef.current) return
+
+    // Respect reduced-motion preferences
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) return
+
+    const timer = setTimeout(() => {
+      if (!closingRef.current) {
+        setIndex((current) => (current + 1) % total)
+      }
+    }, 3000)
+
+    return () => clearTimeout(timer)
+
+  }, [index, total])
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current
@@ -76,7 +98,10 @@ export default function ProjectDetailsModal({ project, onClose }) {
 
   function move(direction) {
     if (closingRef.current || total < 2) return
-    setIndex((current) => Math.max(0, Math.min(total - 1, current + direction)))
+
+    setIndex((current) =>
+      (current + direction + total) % total
+    )
   }
 
   function handleKeys(event) {
@@ -124,6 +149,25 @@ export default function ProjectDetailsModal({ project, onClose }) {
           <p className="pd-description">{project.description}</p>
           {project.contribution && <><h3>My contribution</h3><p className="pd-description">{project.contribution}</p></>}
           {!!project.features?.length && <><h3>{professional ? 'Contribution highlights' : 'Key features'}</h3><ul className="pd-features">{project.features.map((feature) => <li key={feature}><Check size={17} />{feature}</li>)}</ul></>}
+
+          {/* Detailed Project Case Study */}
+          {project.caseStudy?.map((section) => (
+
+            <section
+              className="pd-case-section"
+              key={section.title}
+            >
+
+              <h3>{section.title}</h3>
+
+              <p className="pd-description">
+                {section.text}
+              </p>
+
+            </section>
+
+          ))}
+
           <h3>Technology stack</h3>
           <div className="pd-tech">{tech.map((item) => <span key={item}>{item}</span>)}</div>
           {professional && <p className="pd-ownership"><LockKeyhole size={16} /> Project ownership remains with the respective owners. Proprietary source code is not shared.</p>}

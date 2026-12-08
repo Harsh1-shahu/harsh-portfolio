@@ -2215,23 +2215,17 @@ body {
   inset: 0;
 
   background-image:
-    linear-gradient(
+    linear-gradient(rgba(23, 23, 21, 0.07) 1px,
+      transparent 1px),
+    linear-gradient(90deg,
       rgba(23, 23, 21, 0.07) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(23, 23, 21, 0.07) 1px,
-      transparent 1px
-    );
+      transparent 1px);
 
   background-size: 28px 28px;
 
-  mask-image: radial-gradient(
-    ellipse,
-    black 30%,
-    transparent 78%
-  );
+  mask-image: radial-gradient(ellipse,
+      black 30%,
+      transparent 78%);
 
   animation: profile-grid-move 15s linear infinite;
 
@@ -2329,7 +2323,9 @@ body {
 }
 
 @keyframes profile-float {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
   }
 
@@ -2405,8 +2401,7 @@ body {
 
   z-index: 2;
 
-  animation: profile-particle-float
-    5s ease-in-out infinite;
+  animation: profile-particle-float 5s ease-in-out infinite;
 }
 
 .particle-1 {
@@ -2442,7 +2437,9 @@ body {
 }
 
 @keyframes profile-particle-float {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate(0, 0);
     opacity: 0.5;
   }
@@ -2526,8 +2523,7 @@ body {
 
   .intro-layout {
     grid-template-columns:
-      minmax(0, 1.3fr)
-      minmax(0, 1fr);
+      minmax(0, 1.3fr) minmax(0, 1fr);
 
     gap: 4vw;
   }
@@ -2626,7 +2622,7 @@ body {
    TEXT ONLY TECHNOLOGY STACK HIGHLIGHT
 ========================================= */
 
-.project-meta > .project-stack-text {
+.project-meta>.project-stack-text {
   background: transparent;
   border: none;
   padding: 0;
@@ -2681,12 +2677,10 @@ body {
   position: absolute;
   inset: 0;
 
-  background: linear-gradient(
-    90deg,
-    rgba(240, 68, 54, 0.12),
-    rgba(240, 68, 54, 0.04),
-    transparent
-  );
+  background: linear-gradient(90deg,
+      rgba(240, 68, 54, 0.12),
+      rgba(240, 68, 54, 0.04),
+      transparent);
 
   opacity: 0;
   z-index: -1;
@@ -2760,8 +2754,7 @@ body {
     color: #f04436;
 
     transform:
-      translate(3px, -3px)
-      scale(1.2);
+      translate(3px, -3px) scale(1.2);
   }
 }
 
@@ -2814,12 +2807,10 @@ body {
 
 .work-section.paper-section,
 .experience-section.paper-section {
-  background: linear-gradient(
-    135deg,
-    #f5efe6 0%,
-    #dcd7d2 50%,
-    #ddd4ce 100%
-  );
+  background: linear-gradient(135deg,
+      #f5efe6 0%,
+      #dcd7d2 50%,
+      #ddd4ce 100%);
 
   color: var(--ink);
 }
@@ -2847,7 +2838,7 @@ body {
   gap: 14px;
 }
 
-.work-category-title > svg {
+.work-category-title>svg {
   width: 30px;
   height: 30px;
   flex-shrink: 0;
@@ -2876,7 +2867,7 @@ body {
   color: var(--accent-on-light);
 }
 
-.work-category-heading > p {
+.work-category-heading>p {
   margin-top: 15px;
   max-width: 720px;
 
@@ -2955,7 +2946,7 @@ body {
   border-radius: 3px;
 }
 
-.professional-project > h3 {
+.professional-project>h3 {
   font-size: clamp(25px, 2.5vw, 34px);
   font-weight: 800;
   line-height: 1.3;
@@ -2987,7 +2978,7 @@ body {
   border-bottom: 1px solid rgba(23, 23, 21, 0.13);
 }
 
-.professional-details > div {
+.professional-details>div {
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -3045,7 +3036,7 @@ body {
   color: var(--accent-on-light);
 }
 
-.professional-stack > span {
+.professional-stack>span {
   display: inline;
 
   padding: 4px 7px;
@@ -3143,12 +3134,12 @@ body {
     font-size: 26px;
   }
 
-  .work-category-title > svg {
+  .work-category-title>svg {
     width: 23px;
     height: 23px;
   }
 
-  .work-category-heading > p {
+  .work-category-heading>p {
     font-size: 15px;
   }
 
@@ -3342,11 +3333,9 @@ body {
   padding: 45px 20px;
 
   background:
-    radial-gradient(
-      ellipse at 80% 20%,
+    radial-gradient(ellipse at 80% 20%,
       rgba(255, 255, 255, 0.12),
-      transparent 65%
-    ),
+      transparent 65%),
     var(--visual-bg);
 
   overflow: hidden;
@@ -3359,23 +3348,17 @@ body {
   inset: 0;
 
   background-image:
-    linear-gradient(
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px,
+      transparent 1px),
+    linear-gradient(90deg,
       rgba(255, 255, 255, 0.06) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.06) 1px,
-      transparent 1px
-    );
+      transparent 1px);
 
   background-size: 32px 32px;
 
-  mask-image: radial-gradient(
-    ellipse,
-    black,
-    transparent 85%
-  );
+  mask-image: radial-gradient(ellipse,
+      black,
+      transparent 85%);
 
   pointer-events: none;
 
@@ -3435,11 +3418,11 @@ body {
   transition: transform 0.6s ease;
 }
 
-.professional-placeholder-content > svg {
+.professional-placeholder-content>svg {
   opacity: 0.85;
 }
 
-.professional-placeholder-content > span {
+.professional-placeholder-content>span {
   font-family: "DM Mono", monospace;
   font-size: 11px;
 
@@ -3457,7 +3440,7 @@ body {
   max-width: 420px;
 }
 
-.professional-placeholder-content > small {
+.professional-placeholder-content>small {
   font-family: "DM Mono", monospace;
   font-size: 9px;
 
@@ -3473,13 +3456,11 @@ body {
   position: absolute;
   inset: 0;
 
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.25),
-    transparent 30%,
-    transparent 65%,
-    rgba(0, 0, 0, 0.45)
-  );
+  background: linear-gradient(180deg,
+      rgba(0, 0, 0, 0.25),
+      transparent 30%,
+      transparent 65%,
+      rgba(0, 0, 0, 0.45));
 
   pointer-events: none;
   z-index: 2;
@@ -3752,29 +3733,24 @@ body {
     filter: brightness(0.95);
   }
 
-  .professional-visual:hover
-  .professional-placeholder-content {
+  .professional-visual:hover .professional-placeholder-content {
     transform: translateY(-8px) scale(1.03);
   }
 
-  .professional-visual:hover
-  .professional-visual-ring {
+  .professional-visual:hover .professional-visual-ring {
     transform: scale(1.2) rotate(25deg);
     border-color: rgba(240, 68, 54, 0.6);
   }
 
-  .professional-visual:hover
-  .professional-visual-grid {
+  .professional-visual:hover .professional-visual-grid {
     transform: scale(1.15) rotate(-5deg);
   }
 
-  .professional-showcase-item:hover
-  .professional-title-row h3 {
+  .professional-showcase-item:hover .professional-title-row h3 {
     color: var(--accent-on-light, #bd3027);
   }
 
-  .professional-visual:hover
-  .professional-visual-arrow {
+  .professional-visual:hover .professional-visual-arrow {
     background: #bd3027;
     color: #ffffff;
 
@@ -3806,16 +3782,14 @@ body {
     row-gap: 45px;
   }
 
-  .professional-showcase-grid
-  .professional-showcase-item:nth-child(n) {
+  .professional-showcase-grid .professional-showcase-item:nth-child(n) {
     grid-column: span 6;
     margin-top: 0;
 
     --visual-ratio: 4 / 3;
   }
 
-  .professional-showcase-grid
-  .professional-showcase-item:last-child:nth-child(odd) {
+  .professional-showcase-grid .professional-showcase-item:last-child:nth-child(odd) {
     grid-column: 3 / span 8;
   }
 
@@ -3840,10 +3814,8 @@ body {
     gap: 42px;
   }
 
-  .professional-showcase-grid
-  .professional-showcase-item:nth-child(n),
-  .professional-showcase-grid
-  .professional-showcase-item:last-child:nth-child(odd) {
+  .professional-showcase-grid .professional-showcase-item:nth-child(n),
+  .professional-showcase-grid .professional-showcase-item:last-child:nth-child(odd) {
     grid-column: 1 / -1;
 
     width: 100%;
@@ -3864,7 +3836,7 @@ body {
     gap: 10px;
   }
 
-  .professional-placeholder-content > svg {
+  .professional-placeholder-content>svg {
     width: 32px;
     height: 32px;
   }
@@ -3873,11 +3845,11 @@ body {
     font-size: clamp(21px, 6vw, 30px);
   }
 
-  .professional-placeholder-content > span {
+  .professional-placeholder-content>span {
     font-size: 10px;
   }
 
-  .professional-placeholder-content > small {
+  .professional-placeholder-content>small {
     font-size: 8px;
   }
 
@@ -4062,7 +4034,7 @@ body {
 
 /* Running Text Typography */
 
-.intro-marquee-item > span:first-child {
+.intro-marquee-item>span:first-child {
   font-family: "Manrope", sans-serif;
 
   font-size: clamp(16px, 1.8vw, 25px);
@@ -4111,13 +4083,11 @@ body {
 
 @media (hover: hover) and (pointer: fine) {
 
-  .intro-marquee-band:hover
-  .intro-marquee-track {
+  .intro-marquee-band:hover .intro-marquee-track {
     animation-play-state: paused;
   }
 
-  .intro-marquee-item:hover
-  > span:first-child {
+  .intro-marquee-item:hover>span:first-child {
     color: #ef493d;
   }
 }
@@ -4174,7 +4144,7 @@ body {
     padding: 17px 0;
   }
 
-  .intro-marquee-item > span:first-child {
+  .intro-marquee-item>span:first-child {
     font-size: 19px;
   }
 
@@ -4225,7 +4195,7 @@ body {
     padding-right: 18px;
   }
 
-  .intro-marquee-item > span:first-child {
+  .intro-marquee-item>span:first-child {
     font-size: 14px;
     font-weight: 800;
   }
@@ -4301,7 +4271,7 @@ body {
   }
 
   /* Curve the existing gradient itself for a seamless transition. */
-  .portfolio-layout > main > .experience-section {
+  .portfolio-layout>main>.experience-section {
     --footer-curve-progress: 1;
     position: relative;
     z-index: 2;
@@ -4488,4 +4458,1005 @@ body {
     transition: none;
   }
 
+}
+
+
+/* =========================================
+   COLOURFUL SOCIAL MEDIA ICONS
+========================================= */
+
+.contact-section .contact-bottom {
+  flex-wrap: wrap;
+  gap: 25px;
+  min-width: 0;
+}
+
+.contact-section .social-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 24px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Individual Social Link */
+
+.contact-section .social-link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  font-family: "DM Mono", monospace;
+  font-size: 13px;
+  font-weight: 500;
+
+  color: #f0eee6;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: color 0.35s ease;
+}
+
+/* =========================================
+   SOCIAL MEDIA BRAND COLOURS
+========================================= */
+
+.social-github {
+  --social-color: #c084fc;
+  --social-bg: rgba(192, 132, 252, 0.12);
+}
+
+.social-linkedin {
+  --social-color: #38a5ed;
+  --social-bg: rgba(10, 102, 194, 0.15);
+}
+
+.social-instagram {
+  --social-color: #e1306c;
+  --social-bg: rgba(225, 48, 108, 0.12);
+}
+
+.social-email {
+  --social-color: #ea4335;
+  --social-bg: rgba(234, 67, 53, 0.12);
+}
+
+/* =========================================
+   COLOURFUL ICON CONTAINER
+========================================= */
+
+.contact-section .social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  background: var(--social-bg);
+  color: var(--social-color);
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.contact-section .social-icon svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  stroke-width: 1.8;
+}
+
+/* External Link Arrow */
+
+.contact-section .social-arrow {
+  color: var(--social-color);
+
+  flex-shrink: 0;
+
+  transition: transform 0.35s ease;
+}
+
+/* =========================================
+   ANIMATED BOTTOM LINE
+========================================= */
+
+.contact-section .social-link::after {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+
+  width: 100%;
+  height: 1px;
+
+  background: var(--social-color);
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition: transform 0.4s ease;
+}
+
+/* =========================================
+   DESKTOP HOVER ANIMATIONS
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .contact-section .social-link:hover {
+    color: var(--social-color);
+  }
+
+  .contact-section .social-link:hover .social-icon {
+    transform: translateY(-4px) scale(1.08);
+
+    background: var(--social-color);
+    color: #11110f;
+
+    border-color: var(--social-color);
+
+    box-shadow: 0 5px 20px var(--social-bg);
+  }
+
+  /* Instagram Gradient Hover */
+
+  .contact-section .social-instagram:hover .social-icon {
+    background: linear-gradient(135deg,
+        #833ab4,
+        #c13584,
+        #e1306c,
+        #fd1d1d,
+        #fcb045);
+
+    color: #ffffff;
+  }
+
+  .contact-section .social-link:hover .social-arrow {
+    transform: translate(3px, -3px);
+  }
+
+  .contact-section .social-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Keyboard Accessibility */
+
+.contact-section .social-link:focus-visible {
+  outline: 2px solid var(--social-color);
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 640px) {
+
+  .contact-section .social-links {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    width: 100%;
+
+    gap: 18px 12px;
+  }
+
+  .contact-section .social-link {
+    font-size: 11px;
+    gap: 7px;
+  }
+
+  .contact-section .social-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+  }
+
+  .contact-section .social-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .contact-section .social-arrow {
+    width: 11px;
+    height: 11px;
+  }
+
+  .contact-section .contact-bottom>span {
+    overflow-wrap: anywhere;
+  }
+
+  /* Touch Feedback */
+
+  .contact-section .social-link:active .social-icon {
+    transform: scale(0.92);
+    background: var(--social-color);
+    color: #11110f;
+  }
+}
+
+@media (max-width: 360px) {
+
+  .contact-section .social-links {
+    gap: 15px 8px;
+  }
+
+  .contact-section .social-link {
+    font-size: 10px;
+    gap: 5px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .contact-section .social-link,
+  .contact-section .social-icon,
+  .contact-section .social-arrow,
+  .contact-section .social-link::after {
+    transition: none;
+  }
+
+  .contact-section .social-link:hover .social-icon,
+  .contact-section .social-link:active .social-icon,
+  .contact-section .social-link:hover .social-arrow {
+    transform: none;
+  }
+}
+
+
+
+/* =========================================
+   RECRUITER-FOCUSED HERO SECTION
+========================================= */
+
+.recruiter-hero .hero-content {
+  min-width: 0;
+  width: 100%;
+}
+
+.recruiter-hero .hero-kicker .eyebrow {
+  font-size: clamp(10px, 1vw, 13px);
+  line-height: 1.6;
+}
+
+/* Developer Name */
+
+.recruiter-hero .hero-name {
+  margin: 18px 0 0;
+
+  font-size: clamp(17px, 2.15vw, 28px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+
+  color: var(--text-dark);
+}
+
+.recruiter-hero .hero-name strong {
+  font-weight: 800;
+  color: var(--paper);
+}
+
+.recruiter-hero .hero-name strong span {
+  color: var(--red);
+}
+
+/* Main Designation */
+
+.recruiter-hero .hero-title {
+  margin: 19px 0 24px;
+
+  font-size: clamp(34px,
+      min(5.5vw, 11vh),
+      98px);
+
+  font-weight: 800;
+  line-height: 0.99;
+  letter-spacing: -0.065em;
+
+  max-width: 100%;
+}
+
+.recruiter-hero .hero-role-word {
+  display: block;
+  color: var(--paper);
+}
+
+/* Professional Introduction */
+
+.recruiter-hero .hero-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 15px;
+  max-width: 680px;
+}
+
+.recruiter-hero .hero-bottom .hero-summary {
+  font-size: clamp(15px, 1.15vw, 18px);
+  font-weight: 500;
+  line-height: 1.7;
+
+  max-width: 620px;
+  margin: 0;
+
+  color: var(--text-dark);
+}
+
+/* Technology Stack */
+
+.recruiter-hero .hero-bottom .hero-stack {
+  font-family: "DM Mono", monospace;
+  font-size: clamp(11px, 1.05vw, 14px);
+  font-weight: 500;
+  line-height: 1.8;
+
+  color: var(--paper);
+
+  max-width: 100%;
+  margin: 0;
+}
+
+.recruiter-hero .hero-stack span {
+  color: var(--red);
+}
+
+/* =========================================
+   HERO ACTION BUTTONS
+========================================= */
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  width: 100%;
+  margin-top: 4px;
+}
+
+.hero-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  min-height: 46px;
+  padding: 12px 17px;
+
+  border: 1px solid transparent;
+  border-radius: 4px;
+
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+
+  white-space: nowrap;
+
+  transition:
+    color 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.hero-action svg {
+  flex-shrink: 0;
+}
+
+.hero-action-primary {
+  background: var(--red);
+  color: #11110f;
+}
+
+.hero-action-secondary {
+  border-color: #77746c;
+  color: var(--paper);
+}
+
+.hero-action:focus-visible,
+.career-download:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+}
+
+/* Desktop Hover Effects */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .hero-action:hover {
+    transform: translateY(-3px);
+  }
+
+  .hero-action-primary:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .hero-action-secondary:hover {
+    color: var(--red);
+    border-color: var(--red);
+  }
+}
+
+/* =========================================
+   HERO TABLET RESPONSIVENESS
+========================================= */
+
+@media (min-width: 641px) and (max-width: 900px) {
+
+  .recruiter-hero .hero-title {
+    font-size: clamp(34px, 5.7vw, 52px);
+  }
+
+  .recruiter-hero .hero-actions {
+    gap: 8px;
+  }
+
+  .recruiter-hero .hero-action {
+    font-size: 11px;
+    padding-inline: 12px;
+  }
+}
+
+/* Laptop Screen Heights */
+
+@media (min-width: 641px) and (max-height: 800px) {
+
+  .recruiter-hero .hero-title {
+    font-size: clamp(34px,
+        min(5.5vw, 9.5vh),
+        80px);
+
+    margin: 15px 0 18px;
+  }
+
+  .recruiter-hero .hero-name {
+    margin-top: 12px;
+  }
+
+  .recruiter-hero .hero-bottom {
+    gap: 10px;
+  }
+}
+
+/* =========================================
+   HERO MOBILE RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 640px) {
+
+  .hero.recruiter-hero {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    height: auto;
+    max-height: none;
+
+    display: flex;
+    align-items: center;
+
+    padding: 112px 7vw 76px;
+  }
+
+  .recruiter-hero .hero-name {
+    margin-top: 18px;
+
+    font-size: clamp(18px, 5vw, 24px);
+  }
+
+  .recruiter-hero .hero-title {
+    font-size: clamp(32px, 10.5vw, 64px);
+    line-height: 1.01;
+
+    margin: 24px 0;
+  }
+
+  .recruiter-hero .hero-bottom {
+    gap: 14px;
+    margin-top: 0;
+  }
+
+  .recruiter-hero .hero-bottom .hero-summary {
+    max-width: 100%;
+
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .recruiter-hero .hero-bottom .hero-stack {
+    font-size: 11px;
+  }
+
+  .recruiter-hero .hero-actions {
+    gap: 10px;
+  }
+
+  .recruiter-hero .hero-action {
+    font-size: 11px;
+    min-height: 46px;
+    padding: 10px 13px;
+  }
+
+  .recruiter-hero .hero-orbit {
+    top: 26%;
+    right: -13%;
+    width: 78vw;
+    opacity: 0.24;
+  }
+
+  .recruiter-hero .orbit-label {
+    display: none;
+  }
+
+  .recruiter-hero .hero-index {
+    bottom: 22px;
+  }
+}
+
+@media (max-width: 360px) {
+
+  .recruiter-hero .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .recruiter-hero .hero-action {
+    justify-content: space-between;
+  }
+
+  .recruiter-hero .hero-title {
+    font-size: clamp(25px, 10vw, 36px);
+  }
+}
+
+/* =========================================
+   EXPERIENCE SECTION
+========================================= */
+
+#experience {
+  scroll-margin-top: 76px;
+}
+
+/* Company Information */
+
+.career-company {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 20px;
+  padding: 26px 0;
+
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.career-company-main {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+  min-width: 0;
+}
+
+.career-company-icon {
+  display: grid;
+  place-items: center;
+
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+
+  color: var(--accent-on-light);
+  background: rgba(189, 48, 39, 0.09);
+
+  border: 1px solid rgba(189, 48, 39, 0.15);
+  border-radius: 7px;
+}
+
+.career-kicker {
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+
+  color: var(--accent-on-light);
+}
+
+.career-company h3 {
+  font-size: clamp(27px, 3.2vw, 44px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+
+  margin: 5px 0;
+}
+
+.career-company-meta {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* =========================================
+   ANIMATED DOWNLOAD CV BUTTON
+========================================= */
+
+.career-download {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+  min-height: 48px;
+  padding: 13px 22px;
+
+  background: #bd3027;
+  color: #ffffff;
+
+  border: 1px solid #bd3027;
+  border-radius: 5px;
+
+  font-family: "DM Mono", monospace;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+
+  text-decoration: none;
+  white-space: nowrap;
+
+  box-shadow: 0 4px 12px rgba(189, 48, 39, 0.15);
+
+  transition:
+    background 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* Download Icon */
+
+.career-download-icon {
+  flex-shrink: 0;
+  stroke-width: 2;
+
+  transition: transform 0.35s ease;
+}
+
+/* Desktop Hover Animation */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .career-download:hover {
+    background: #171715;
+    border-color: #171715;
+    color: #ffffff;
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 8px 22px rgba(23, 23, 21, 0.18);
+  }
+
+  .career-download:hover .career-download-icon {
+    animation: cv-download-bounce 0.8s ease infinite;
+  }
+}
+
+/* Download Icon Animation */
+
+@keyframes cv-download-bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+/* Click Feedback */
+
+.career-download:active {
+  transform: scale(0.96);
+}
+
+/* Keyboard Accessibility */
+
+.career-download:focus-visible {
+  outline: 2px solid #bd3027;
+  outline-offset: 4px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 640px) {
+
+  .career-download {
+    width: 100%;
+
+    min-height: 46px;
+    padding: 12px 18px;
+
+    font-size: 12px;
+  }
+
+  .career-download-icon {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .career-download,
+  .career-download-icon {
+    transition: none;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* =========================================
+   PROFESSIONAL CAREER TIMELINE
+========================================= */
+
+.career-timeline {
+  list-style: none;
+  padding: 35px 0 0;
+  margin: 0;
+}
+
+.career-stage {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+
+  gap: clamp(18px, 3vw, 40px);
+  padding-bottom: 36px;
+}
+
+/* Vertical Timeline Line */
+
+.career-stage:not(:last-child)::before {
+  content: "";
+
+  position: absolute;
+  left: 20px;
+  top: 42px;
+  bottom: 0;
+
+  width: 1px;
+
+  background: rgba(189, 48, 39, 0.35);
+}
+
+/* Timeline Number */
+
+.career-stage-marker {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid rgba(189, 48, 39, 0.35);
+  border-radius: 50%;
+
+  background: #f5efe6;
+  color: var(--accent-on-light);
+
+  font-family: "DM Mono", monospace;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.career-stage-body {
+  min-width: 0;
+
+  padding: 5px 0 28px;
+
+  border-bottom: 1px solid var(--line);
+}
+
+.career-stage h3 {
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+
+  margin: 8px 0 10px;
+}
+
+.career-description,
+.career-contributions {
+  font-size: 16px;
+  line-height: 1.75;
+
+  color: var(--text-light);
+
+  max-width: 820px;
+}
+
+/* Individual Responsibilities */
+
+.career-contributions {
+  list-style: none;
+
+  padding: 12px 0 0;
+  margin: 0;
+
+  display: grid;
+  gap: 8px;
+}
+
+.career-contributions li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.career-contributions li::before {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  top: 0.73em;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+  background: var(--accent-on-light);
+}
+
+/* =========================================
+   EDUCATION
+========================================= */
+
+.career-education {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 15px;
+
+  margin-top: 4px;
+  padding: 20px 22px;
+
+  background: rgba(255, 255, 255, 0.25);
+  border-left: 2px solid var(--accent-on-light);
+}
+
+.career-education>svg {
+  flex-shrink: 0;
+  color: var(--accent-on-light);
+}
+
+.career-education h3 {
+  font-size: clamp(18px, 2.3vw, 25px);
+  font-weight: 800;
+  line-height: 1.3;
+
+  margin: 6px 0;
+}
+
+.career-education p:last-child {
+  font-size: 15px;
+  color: var(--text-light);
+}
+
+/* =========================================
+   PROJECT CASE STUDY
+========================================= */
+
+.pd-case-section {
+  margin-top: 18px;
+}
+
+/* =========================================
+   EXPERIENCE MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 640px) {
+
+  #experience {
+    scroll-margin-top: 65px;
+  }
+
+  .career-company-main {
+    gap: 12px;
+  }
+
+  .career-company-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .career-company h3 {
+    font-size: 27px;
+  }
+
+  .career-company-meta {
+    font-size: 12px;
+  }
+
+  .career-stage {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 13px;
+
+    padding-bottom: 25px;
+  }
+
+  .career-stage-marker {
+    width: 32px;
+    height: 32px;
+    font-size: 11px;
+  }
+
+  .career-stage:not(:last-child)::before {
+    left: 15px;
+    top: 32px;
+  }
+
+  .career-stage-body {
+    padding-top: 1px;
+    padding-bottom: 20px;
+  }
+
+  .career-description,
+  .career-contributions {
+    font-size: 14px;
+  }
+
+  .career-education {
+    padding: 17px 14px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-action,
+  .career-download {
+    transition: none;
+  }
+
+  .hero-action:hover {
+    transform: none;
+  }
 }

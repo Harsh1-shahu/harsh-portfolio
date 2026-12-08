@@ -1,6 +1,7 @@
 import { ArrowDown } from 'lucide-react'
 import IntroMarquee from './IntroMarquee'
 import profileImage from '../Assets/Profile.png'
+import { profile } from '../data/profile'
 
 export default function Intro() {
   return (
@@ -25,11 +26,11 @@ export default function Intro() {
           </h2>
 
           <p className="intro-description reveal">
-            I'm a Full-Stack MERN Developer based
-            in Nagpur, India, passionate about
-            building responsive, interactive and
-            scalable web applications using
-            modern technologies.
+            I work across frontend and backend development,
+            building responsive interfaces, REST APIs,
+            authentication and database-driven features.
+            My portfolio includes independent builds and
+            professional contributions to company projects.
           </p>
 
           <div className="intro-availability reveal">
@@ -68,7 +69,7 @@ export default function Intro() {
 
               <img
                 src={profileImage}
-                alt="Harsh Shahu, Full-Stack Developer"
+                alt={`${profile.name}, ${profile.role}`}
                 className="profile-image"
                 loading="lazy"
                 decoding="async"
@@ -81,7 +82,9 @@ export default function Intro() {
           {/* Profile Information */}
           <div className="profile-caption">
 
-            <h3>Harsh Shahu<span>.</span></h3>
+            <h3>
+              {profile.name}<span>.</span>
+            </h3>
 
             <p>FULL-STACK / MERN DEVELOPER</p>
 

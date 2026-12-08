@@ -19,7 +19,12 @@ export default function ProjectCard({ project, onOpen }) {
       </div>
       <p className="project-description">{project.description}</p>
       <button type="button" className="project-detail-link" onClick={onOpen} aria-haspopup="dialog">
-        VIEW PROJECT DETAILS <ArrowUpRight size={15} />
+        {project.caseStudy?.length
+          ? 'VIEW CASE STUDY'
+          : 'VIEW PROJECT DETAILS'
+        }
+
+        <ArrowUpRight size={15} />
       </button>
     </article>
   )

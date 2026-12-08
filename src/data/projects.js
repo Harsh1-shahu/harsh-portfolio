@@ -2,6 +2,8 @@ import aquascapesImage from '../Assets/bg-outdoor.jpg'
 import aquaHome from '../Assets/HomePageShowcase.png'
 import aquaProducts from '../Assets/EquipmentPageShowcase.png'
 import aquaAbout from '../Assets/AboutPageShowcase.png'
+import aquaAdmin from '../Assets/AdminDashboardShowcase.png'
+import aquaAI from '../Assets/AI3DModelShowcase.png'
 
 
 export const projects = [
@@ -35,6 +37,14 @@ export const projects = [
         src: aquaAbout,
         label: 'About Section',
       },
+      {
+        src: aquaAdmin,
+        label: 'Admin Dashboard',
+      },
+      {
+        src: aquaAI,
+        label: 'AI Features',
+      }
     ],
 
     features: [

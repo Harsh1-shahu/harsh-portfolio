@@ -34,10 +34,10 @@ const menus = [
     description: 'Get to know me',
   },
   {
-    label: 'Resume',
-    id: 'resume',
-    icon: FileText,
-    description: 'View & download my CV',
+    label: 'Experience',
+    id: 'experience',
+    icon: BriefcaseBusiness,
+    description: 'Professional journey & education',
   },
   {
     label: 'Contact',

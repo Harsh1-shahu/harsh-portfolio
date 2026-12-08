@@ -1,32 +1,187 @@
 
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
 
+    <!-- Responsive Viewport -->
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no"
+      content="width=device-width, initial-scale=1.0"
     />
 
     <meta name="theme-color" content="#11110f" />
 
+    <!-- =========================================
+         PRIMARY SEO
+    ========================================== -->
+
+    <title>Harsh Rajesh Shahu | Full-Stack MERN Developer</title>
+
     <meta
       name="description"
-      content="Harsh Rajesh Shahu — Full-stack developer building thoughtful, interactive web experiences."
+      content="Harsh Rajesh Shahu is a Full-Stack MERN Developer based in Nagpur, India, with professional experience in React.js, Node.js, Express.js, MongoDB, REST APIs and AI integration. Explore his projects, technical skills and professional journey."
     />
 
-    <title>Harsh Rajesh Shahu — Full-Stack Developer</title>
+    <meta name="author" content="Harsh Rajesh Shahu" />
 
-    <!-- Portfolio Favicon -->
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large"
+    />
+
+    <link
+      rel="canonical"
+      href="https://harsh-shahu.netlify.app/"
+    />
+
+    <!-- =========================================
+         PORTFOLIO FAVICON
+    ========================================== -->
+
     <link
       rel="icon"
-      type="image/svg+xml"
-      href="./src/Assets/AvatarBadge.png"
+      type="image/png"
+      href="/src/Assets/AvatarBadge.png"
     />
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <!-- =========================================
+         GOOGLE SEARCH CONSOLE VERIFICATION
+    ========================================== -->
+
+    <!-- Paste your Google verification meta tag here -->
+
+    <!-- =========================================
+         OPEN GRAPH SEO
+         LinkedIn, WhatsApp, Facebook
+    ========================================== -->
+
+    <meta property="og:type" content="website" />
+
+    <meta
+      property="og:site_name"
+      content="Harsh Rajesh Shahu"
+    />
+
+    <meta
+      property="og:title"
+      content="Harsh Rajesh Shahu | Full-Stack MERN Developer"
+    />
+
+    <meta
+      property="og:description"
+      content="Explore my full-stack development portfolio, professional experience, MERN stack projects, AI integrations and technical expertise."
+    />
+
+    <meta
+      property="og:url"
+      content="https://harsh-shahu.netlify.app/"
+    />
+
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- =========================================
+         TWITTER / X SEO
+    ========================================== -->
+
+    <meta name="twitter:card" content="summary" />
+
+    <meta
+      name="twitter:title"
+      content="Harsh Rajesh Shahu | Full-Stack MERN Developer"
+    />
+
+    <meta
+      name="twitter:description"
+      content="Full-Stack MERN Developer based in Nagpur, India. Explore my professional experience, projects and technical skills."
+    />
+
+    <!-- =========================================
+         GOOGLE STRUCTURED DATA
+    ========================================== -->
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://harsh-shahu.netlify.app/#person",
+            "name": "Harsh Rajesh Shahu",
+            "alternateName": "Harsh Shahu",
+            "url": "https://harsh-shahu.netlify.app/",
+            "jobTitle": "Full-Stack MERN Developer",
+            "description": "Full-Stack MERN Developer with professional experience in responsive web development, REST APIs, backend development, database integration and AI-powered applications.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Nagpur",
+              "addressRegion": "Maharashtra",
+              "addressCountry": "IN"
+            },
+            "knowsAbout": [
+              "HTML",
+              "CSS",
+              "JavaScript",
+              "TypeScript",
+              "React.js",
+              "Next.js",
+              "Vite",
+              "Tailwind CSS",
+              "Bootstrap",
+              "Node.js",
+              "Express.js",
+              "MongoDB",
+              "Mongoose",
+              "REST APIs",
+              "JWT Authentication",
+              "Cloudinary",
+              "Three.js",
+              "GSAP",
+              "Full-Stack Development",
+              "AI Integration",
+              "Responsive Web Design"
+            ],
+            "sameAs": [
+              "https://github.com/Harsh1-shahu",
+              "https://www.linkedin.com/in/harsh-shahu-056309429/"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://harsh-shahu.netlify.app/#website",
+            "name": "Harsh Rajesh Shahu",
+            "alternateName": "Harsh Shahu Portfolio",
+            "url": "https://harsh-shahu.netlify.app/",
+            "description": "Professional portfolio of Harsh Rajesh Shahu, Full-Stack MERN Developer.",
+            "inLanguage": "en-IN",
+            "publisher": {
+              "@id": "https://harsh-shahu.netlify.app/#person"
+            }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://harsh-shahu.netlify.app/#profile",
+            "url": "https://harsh-shahu.netlify.app/",
+            "name": "Harsh Rajesh Shahu - Developer Portfolio",
+            "mainEntity": {
+              "@id": "https://harsh-shahu.netlify.app/#person"
+            },
+            "isPartOf": {
+              "@id": "https://harsh-shahu.netlify.app/#website"
+            }
+          }
+        ]
+      }
+    </script>
+
+    <!-- =========================================
+         GOOGLE FONTS
+    ========================================== -->
+
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
 
     <link
       rel="preconnect"
@@ -38,10 +193,14 @@
       href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+
   </head>
 
   <body>
+
     <div id="root"></div>
+
     <script type="module" src="/src/main.jsx"></script>
+
   </body>
 </html>

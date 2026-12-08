@@ -7,6 +7,7 @@ import {
 
 import { profile } from '../data/profile'
 import resumePDF from "../Assets/Harsh's Resume.pdf"
+import ExperienceAnimation from '../Models/ExperienceAnimation'
 
 const careerStages = [
   {
@@ -124,54 +125,68 @@ export default function Experience() {
 
       </div>
 
-      {/* Professional Career Timeline */}
-      <ol className="career-timeline">
 
-        {careerStages.map((stage) => (
+      {/* Professional Career Timeline & Animation */}
 
-          <li
-            className="career-stage reveal"
-            key={stage.number}
-          >
+      <div className="career-timeline-layout">
 
-            <div
-              className="career-stage-marker"
-              aria-hidden="true"
+        <ol className="career-timeline">
+
+          {careerStages.map((stage) => (
+
+            <li
+              className="career-stage reveal"
+              key={stage.number}
             >
-              {stage.number}
-            </div>
 
-            <div className="career-stage-body">
+              <div
+                className="career-stage-marker"
+                aria-hidden="true"
+              >
+                {stage.number}
+              </div>
 
-              <p className="career-kicker">
-                {stage.period}
-              </p>
+              <div className="career-stage-body">
 
-              <h3>{stage.role}</h3>
+                <p className="career-kicker">
+                  {stage.period}
+                </p>
 
-              <p className="career-description">
-                {stage.description}
-              </p>
+                <h3>{stage.role}</h3>
 
-              <ul className="career-contributions">
+                <p className="career-description">
+                  {stage.description}
+                </p>
 
-                {stage.contributions.map((contribution) => (
+                <ul className="career-contributions">
 
-                  <li key={contribution}>
-                    {contribution}
-                  </li>
+                  {stage.contributions.map((contribution) => (
 
-                ))}
+                    <li key={contribution}>
+                      {contribution}
+                    </li>
 
-              </ul>
+                  ))}
 
-            </div>
+                </ul>
 
-          </li>
+              </div>
 
-        ))}
+            </li>
 
-      </ol>
+          ))}
+
+        </ol>
+
+        {/* Animated CV Illustration */}
+        <div className="career-animation-side">
+
+          <ExperienceAnimation />
+
+        </div>
+
+      </div>
+
 
       {/* Education */}
       <div className="career-education reveal">

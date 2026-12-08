@@ -1,0 +1,268 @@
+
+/* =========================================
+   EXPERIENCE ANIMATED CV ILLUSTRATION
+========================================= */
+
+.experience-section .career-timeline-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr) minmax(180px, 0.35fr);
+
+  align-items: start;
+
+  gap: clamp(25px, 4vw, 65px);
+
+  width: 100%;
+  min-width: 0;
+}
+
+.experience-section .career-timeline {
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   RIGHT SIDE ANIMATION CONTAINER
+========================================= */
+
+.career-animation-side {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  width: 100%;
+  min-width: 0;
+
+  padding-top: 35px;
+}
+
+.experience-animation {
+  position: relative;
+
+  width: 100%;
+  max-width: 290px;
+
+  aspect-ratio: 1;
+
+  isolation: isolate;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+.experience-animation-svg {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  overflow: hidden;
+}
+
+/* =========================================
+   FLOATING CV DOCUMENT
+========================================= */
+
+.experience-document,
+.experience-download-badge {
+  animation:
+    experience-document-float
+    4.5s ease-in-out infinite;
+}
+
+@keyframes experience-document-float {
+
+  0%, 100% {
+    transform: translateY(4px);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* =========================================
+   DOWNLOAD ARROW ANIMATION
+========================================= */
+
+.experience-download-arrow {
+  animation:
+    experience-arrow-down
+    1.8s ease-in-out infinite;
+}
+
+@keyframes experience-arrow-down {
+
+  0%, 100% {
+    transform: translateY(-3px);
+  }
+
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* =========================================
+   ROTATING ORBITAL RING
+========================================= */
+
+.experience-animation-ring {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+
+  animation:
+    experience-ring-rotate
+    28s linear infinite;
+}
+
+@keyframes experience-ring-rotate {
+
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   ANIMATED DOCUMENT TEXT
+========================================= */
+
+.experience-document-lines {
+  animation:
+    experience-document-pulse
+    4.5s ease-in-out infinite;
+}
+
+@keyframes experience-document-pulse {
+
+  0%, 100% {
+    opacity: 0.65;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   TWINKLING SPARKLES
+========================================= */
+
+.experience-animation-sparkles {
+  animation:
+    experience-sparkle-pulse
+    3s ease-in-out infinite;
+}
+
+@keyframes experience-sparkle-pulse {
+
+  0%, 100% {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   FLOATING PARTICLES
+========================================= */
+
+.experience-animation-particle {
+  animation:
+    experience-particle-float
+    4s ease-in-out infinite;
+}
+
+.experience-animation-particle:nth-of-type(2n) {
+  animation-delay: -1.5s;
+}
+
+@keyframes experience-particle-float {
+
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+
+  50% {
+    transform: translateY(-8px);
+    opacity: 0.85;
+  }
+}
+
+/* =========================================
+   TABLET RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 1024px) {
+
+  .experience-section .career-timeline-layout {
+    grid-template-columns:
+      minmax(0, 1fr) minmax(160px, 0.3fr);
+
+    gap: 25px;
+  }
+
+  .experience-animation {
+    max-width: 220px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 640px) {
+
+  .experience-section .career-timeline-layout {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 0;
+  }
+
+  .career-animation-side {
+    justify-content: center;
+
+    padding-top: 0;
+    padding-bottom: 15px;
+  }
+
+  .experience-animation {
+    width: 155px;
+    max-width: 55%;
+
+    margin: 0 auto;
+  }
+
+  .experience-section .career-stage:last-child {
+    padding-bottom: 10px;
+  }
+}
+
+/* Extra Small Mobile */
+
+@media (max-width: 360px) {
+
+  .experience-animation {
+    width: 135px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .experience-animation-svg * {
+    animation: none !important;
+  }
+}

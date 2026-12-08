@@ -5460,3 +5460,62 @@ body {
     transform: none;
   }
 }
+
+
+/* =========================================
+   WORK & EXPERIENCE PARALLAX REVEAL
+   Straight Section Transition
+========================================= */
+
+.section-reveal-content {
+  position: relative;
+
+  display: flow-root;
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   SCROLL BASED SECTION REVEAL
+========================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .portfolio-layout > main > .work-section,
+  .portfolio-layout > main > .experience-section {
+    position: relative;
+
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .work-section .section-reveal-content,
+  .experience-section .section-reveal-content {
+    will-change: transform;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 640px) {
+
+  .section-reveal-content {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .section-reveal-content {
+    transform: none !important;
+    will-change: auto;
+  }
+}

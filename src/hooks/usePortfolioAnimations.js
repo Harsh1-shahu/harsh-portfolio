@@ -185,6 +185,67 @@ export default function usePortfolioAnimations(root) {
 
     const mm = gsap.matchMedia()
 
+
+    // ==========================================
+    // WORK & EXPERIENCE PARALLAX REVEAL
+    // Straight section edges without curves
+    // ==========================================
+
+    mm.add(
+      '(prefers-reduced-motion: no-preference)',
+      () => {
+
+        const sections = root.current?.querySelectorAll(
+          '.work-section, .experience-section'
+        )
+
+        sections?.forEach((section) => {
+
+          const content = section.querySelector(
+            '.section-reveal-content'
+          )
+
+          if (!content) return
+
+          gsap.fromTo(
+            content,
+            {
+              y: () =>
+                -Math.min(
+                  section.offsetHeight * 0.18,
+                  window.innerHeight * 0.22,
+                  window.innerWidth <= 640 ? 65 : 160
+                ),
+            },
+            {
+              y: 0,
+              ease: 'none',
+
+              scrollTrigger: {
+                trigger: section,
+
+                start: 'top bottom',
+
+                end: () => {
+                  const header = document.querySelector(
+                    '.site-header'
+                  )
+
+                  return `top ${header?.offsetHeight || 76}px`
+                },
+
+                scrub: true,
+                invalidateOnRefresh: true,
+              },
+            }
+          )
+
+        })
+
+      }
+    )
+
+
     mm.add(
       '(prefers-reduced-motion: no-preference)',
       () => {

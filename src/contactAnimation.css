@@ -1,0 +1,532 @@
+
+/* =========================================
+   ORIGINAL ANIMATED CONTACT ENVELOPE
+========================================= */
+
+.contact-section .contact-email-layout {
+  position: relative;
+
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.4fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: clamp(20px, 4vw, 60px);
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   EMAIL ADDRESS
+========================================= */
+
+.contact-section .contact-email-layout .contact-email {
+  justify-self: start;
+
+  min-width: 0;
+  max-width: 100%;
+
+  overflow-wrap: anywhere;
+}
+
+.contact-section .contact-email-layout .contact-email svg {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   ANIMATION CONTAINER
+========================================= */
+
+.contact-animation {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 360px;
+  min-width: 0;
+
+  aspect-ratio: 360 / 300;
+
+  justify-self: center;
+
+  isolation: isolate;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+.contact-animation-svg {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  overflow: hidden;
+}
+
+/* =========================================
+   BACKGROUND GLOW ANIMATION
+========================================= */
+
+.contact-mail-glow {
+  animation:
+    contact-glow-pulse
+    5s ease-in-out infinite;
+}
+
+@keyframes contact-glow-pulse {
+
+  0%, 100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   ROTATING ORBITAL RING
+========================================= */
+
+.contact-mail-ring {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+
+  animation:
+    contact-ring-rotate
+    28s linear infinite;
+}
+
+@keyframes contact-ring-rotate {
+
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   FLOATING ENVELOPE
+========================================= */
+
+.contact-mail-float {
+  animation:
+    contact-envelope-float
+    5s ease-in-out infinite;
+}
+
+@keyframes contact-envelope-float {
+
+  0%, 100% {
+    transform: translateY(4px);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* =========================================
+   SLIDING LETTER ANIMATION
+========================================= */
+
+.contact-mail-letter {
+  animation:
+    contact-letter-slide
+    5s cubic-bezier(0.45, 0, 0.55, 1)
+    infinite;
+}
+
+@keyframes contact-letter-slide {
+
+  0%, 10% {
+    transform: translateY(45px);
+  }
+
+  40%, 65% {
+    transform: translateY(-30px);
+  }
+
+  90%, 100% {
+    transform: translateY(45px);
+  }
+}
+
+/* =========================================
+   FLYING PAPER PLANE
+========================================= */
+
+.contact-mail-plane {
+  transform-box: fill-box;
+  transform-origin: center;
+
+  animation:
+    contact-plane-fly
+    5s ease-in-out infinite;
+}
+
+@keyframes contact-plane-fly {
+
+  0%, 100% {
+    transform:
+      translate(-12px, 13px)
+      rotate(-8deg);
+  }
+
+  50% {
+    transform:
+      translate(8px, -14px)
+      rotate(6deg);
+  }
+}
+
+/* =========================================
+   PAPER PLANE MOTION TRAIL
+========================================= */
+
+.contact-mail-trail {
+  animation:
+    contact-trail-move
+    5s linear infinite;
+}
+
+@keyframes contact-trail-move {
+
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -50;
+  }
+}
+
+/* =========================================
+   TWINKLING SPARKLES
+========================================= */
+
+.contact-mail-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+
+  animation:
+    contact-sparkle-pulse
+    3s ease-in-out infinite;
+}
+
+.contact-mail-sparkle.sparkle-two {
+  animation-delay: -1s;
+}
+
+.contact-mail-sparkle.sparkle-three {
+  animation-delay: -2s;
+}
+
+@keyframes contact-sparkle-pulse {
+
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.7);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* =========================================
+   FLOATING PARTICLES
+========================================= */
+
+.contact-mail-particle {
+  animation:
+    contact-particle-float
+    4s ease-in-out infinite;
+}
+
+.mail-particle-two {
+  animation-delay: -1.3s;
+}
+
+.mail-particle-three {
+  animation-delay: -2.6s;
+}
+
+@keyframes contact-particle-float {
+
+  0%, 100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-10px);
+  }
+}
+
+/* =========================================
+   TABLET RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 1024px) {
+
+  .contact-section .contact-email-layout {
+    grid-template-columns:
+      minmax(0, 1.3fr)
+      minmax(0, 1fr);
+
+    gap: 20px;
+  }
+
+  .contact-animation {
+    max-width: 280px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 640px) {
+
+  .contact-section .contact-email-layout {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 10px;
+
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  .contact-section .contact-email-layout .contact-email {
+    justify-self: start;
+
+    font-size: clamp(
+      16px,
+      4.8vw,
+      23px
+    );
+  }
+
+  .contact-animation {
+    width: 72%;
+    max-width: 230px;
+
+    margin: 0 auto;
+
+    justify-self: center;
+  }
+}
+
+/* =========================================
+   EXTRA SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 360px) {
+
+  .contact-animation {
+    width: 68%;
+    max-width: 190px;
+  }
+
+  .contact-section .contact-email-layout .contact-email {
+    font-size: 15px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .contact-animation-svg * {
+    animation: none !important;
+  }
+
+  .contact-mail-letter {
+    transform: translateY(-15px);
+  }
+}
+
+
+
+/* =========================================
+   COMPACT CONTACT SECTION
+========================================= */
+
+.contact-section {
+  padding-top: 75px;
+  padding-bottom: 40px;
+}
+
+/* Reduce heading spacing */
+
+.contact-section .contact-title {
+  margin: 45px 0 15px;
+}
+
+/* =========================================
+   COMPACT EMAIL & ANIMATION LAYOUT
+========================================= */
+
+.contact-section .contact-email-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+
+  align-items: center;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: 25px;
+  margin: 0;
+}
+
+/* Email Address */
+
+.contact-section .contact-email-layout .contact-email {
+  margin: 0;
+  padding-bottom: 12px;
+
+  justify-self: start;
+
+  min-width: 0;
+  max-width: 100%;
+
+  overflow-wrap: anywhere;
+}
+
+/* Compact Animated Envelope */
+
+.contact-section .contact-animation {
+  width: clamp(180px, 18vw, 260px);
+  max-width: 100%;
+
+  aspect-ratio: 360 / 300;
+
+  margin: 0;
+  justify-self: end;
+}
+
+.contact-section .contact-animation-svg {
+  display: block;
+
+  width: 100%;
+  height: auto;
+}
+
+/* =========================================
+   REDUCE SOCIAL LINKS TOP SPACING
+========================================= */
+
+.contact-section .contact-bottom {
+  margin-top: 25px;
+  padding-top: 22px;
+  gap: 20px;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) {
+
+  .contact-section {
+    padding-top: 65px;
+    padding-bottom: 35px;
+  }
+
+  .contact-section .contact-title {
+    margin: 35px 0 15px;
+  }
+
+  .contact-section .contact-animation {
+    width: 210px;
+  }
+
+  .contact-section .contact-email-layout {
+    gap: 20px;
+  }
+
+  .contact-section .contact-bottom {
+    margin-top: 25px;
+  }
+}
+
+/* =========================================
+   COMPACT MOBILE VIEW
+========================================= */
+
+@media (max-width: 640px) {
+
+  .contact-section {
+    padding-top: 45px;
+    padding-bottom: 30px;
+  }
+
+  .contact-section .contact-top > span {
+    margin-top: 10px;
+  }
+
+  .contact-section .contact-title {
+    margin: 30px 0 22px;
+  }
+
+  .contact-section .contact-email-layout {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 8px;
+    margin: 0;
+  }
+
+  .contact-section .contact-email-layout .contact-email {
+    font-size: clamp(15px, 4.5vw, 22px);
+    padding-bottom: 10px;
+  }
+
+  .contact-section .contact-animation {
+    width: 165px;
+    max-width: 60%;
+
+    margin: 0 auto;
+    justify-self: center;
+  }
+
+  .contact-section .contact-bottom {
+    margin-top: 12px;
+    padding-top: 20px;
+  }
+
+  .contact-section .contact-bottom > span {
+    margin-top: 18px;
+  }
+}
+
+/* Extra Small Mobile */
+
+@media (max-width: 360px) {
+
+  .contact-section .contact-animation {
+    width: 140px;
+  }
+
+  .contact-section .contact-bottom {
+    margin-top: 10px;
+  }
+}

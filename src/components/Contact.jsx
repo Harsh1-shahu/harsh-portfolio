@@ -8,6 +8,7 @@ import {
 } from 'lucide-react'
 
 import { profile } from '../data/profile'
+import ContactAnimation from '../Models/ContactAnimation'
 
 export default function Contact() {
   return (
@@ -29,12 +30,21 @@ export default function Contact() {
         IDEA? <em>LET'S TALK.</em>
       </h2>
 
-      <a
-        className="contact-email reveal"
-        href={`mailto:${profile.email}`}
-      >
-        {profile.email} <ArrowUpRight />
-      </a>
+      {/* Email Address & Animated Envelope */}
+
+      <div className="contact-email-layout">
+
+        <a
+          className="contact-email reveal"
+          href={`mailto:${profile.email}`}
+        >
+          {profile.email}
+          <ArrowUpRight />
+        </a>
+
+        <ContactAnimation />
+
+      </div>
 
       <div className="contact-bottom">
 

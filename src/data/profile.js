@@ -12,6 +12,6 @@ export const profile = {
   phone: '+91 79721 85450',
   github: 'https://github.com/Harsh1-shahu',
   linkedin: 'https://www.linkedin.com/in/harsh-shahu-056309429/',
-  instagram: 'https://www.instagram.com/',
+  instagram: 'https://www.instagram.com/harshshahu_123/',
 }
 

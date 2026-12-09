@@ -6,7 +6,7 @@ import {
 } from 'lucide-react'
 
 import { profile } from '../data/profile'
-import resumePDF from "../Assets/Harsh's Resume.pdf"
+import resumePDF from "../../public/Harsh_Rajesh_Shahu_Resume.pdf"
 import ExperienceAnimation from '../Models/ExperienceAnimation'
 
 const careerStages = [
@@ -112,9 +112,9 @@ export default function Experience() {
           {/* Download CV Button */}
           <a
             className="career-download"
-            href={resumePDF}
-            download="Harsh-Rajesh-Shahu-Resume.pdf"
-            aria-label="Download my resume as PDF"
+            href="/Harsh_Rajesh_Shahu_Resume.pdf"
+            download="Harsh_Rajesh_Shahu_Resume.pdf"
+            aria-label="Download my professional resume as PDF"
           >
             <Download
               size={19}

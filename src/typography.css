@@ -5519,3 +5519,444 @@ body {
     will-change: auto;
   }
 }
+
+
+
+/* =========================================
+   INITIAL PORTFOLIO WELCOME SCREEN
+========================================= */
+
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  overflow: hidden;
+
+  background: #11110f;
+  color: #f0eee6;
+
+  border-bottom: 3px solid #ef493d;
+
+  touch-action: none;
+  overscroll-behavior: contain;
+
+  animation:
+    hs-welcome-exit
+    0.75s
+    cubic-bezier(0.76, 0, 0.24, 1)
+    1.65s
+    both;
+}
+
+/* =========================================
+   BACKGROUND GRID
+========================================= */
+
+.welcome-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.045) 1px,
+      transparent 1px
+    );
+
+  background-size: 65px 65px;
+
+  mask-image:
+    radial-gradient(
+      ellipse at center,
+      black,
+      transparent 75%
+    );
+
+  pointer-events: none;
+}
+
+/* Subtle Red Glow */
+
+.welcome-glow {
+  position: absolute;
+
+  width: min(75vw, 650px);
+  aspect-ratio: 1;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  background: radial-gradient(
+    circle,
+    rgba(239, 73, 61, 0.07),
+    transparent 65%
+  );
+
+  pointer-events: none;
+}
+
+/* =========================================
+   TOP PORTFOLIO LABEL
+========================================= */
+
+.welcome-top-label {
+  position: absolute;
+  top: 35px;
+  left: 5vw;
+
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+
+  color: #a5a198;
+
+  animation: hs-welcome-fade 0.7s ease both;
+}
+
+.welcome-top-label span {
+  color: #ef493d;
+}
+
+/* =========================================
+   CENTRAL CONTENT
+========================================= */
+
+.welcome-content {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  max-width: 850px;
+
+  padding: 25px;
+  text-align: center;
+}
+
+/* Welcome Text */
+
+.welcome-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  font-family: "DM Mono", monospace;
+  font-size: clamp(9px, 1vw, 13px);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+
+  color: #d5d2ca;
+
+  animation: hs-welcome-text 0.65s ease both;
+}
+
+.welcome-eyebrow > span {
+  width: 24px;
+  height: 1px;
+
+  flex-shrink: 0;
+  background: #ef493d;
+}
+
+/* =========================================
+   ANIMATED HS LOGO
+========================================= */
+
+.welcome-logo-wrapper {
+  overflow: hidden;
+  padding: 8px 20px 14px;
+  margin: 15px 0;
+}
+
+.welcome-logo {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(95px, 14vw, 200px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.095em;
+
+  color: #f0eee6;
+
+  animation:
+    hs-welcome-logo
+    0.85s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    both;
+}
+
+/* Red Logo Dot */
+
+.welcome-logo span {
+  display: inline-block;
+
+  color: #ef493d;
+
+  animation:
+    hs-welcome-dot
+    0.5s
+    cubic-bezier(0.34, 1.56, 0.64, 1)
+    0.45s
+    both;
+}
+
+/* =========================================
+   DEVELOPER NAME AND ROLE
+========================================= */
+
+.welcome-name {
+  margin: 0;
+
+  font-size: clamp(17px, 2.4vw, 30px);
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: 0.025em;
+
+  text-transform: uppercase;
+  color: #f0eee6;
+
+  animation:
+    hs-welcome-text
+    0.65s ease 0.3s both;
+}
+
+.welcome-role {
+  margin-top: 8px;
+
+  font-family: "DM Mono", monospace;
+  font-size: clamp(10px, 1.1vw, 13px);
+  font-weight: 500;
+  letter-spacing: 0.13em;
+
+  color: #a5a198;
+
+  animation:
+    hs-welcome-text
+    0.65s ease 0.45s both;
+}
+
+/* =========================================
+   ANIMATED PROGRESS LINE
+========================================= */
+
+.welcome-progress {
+  width: 135px;
+  height: 2px;
+
+  margin-top: 30px;
+
+  overflow: hidden;
+
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+}
+
+.welcome-progress-fill {
+  width: 100%;
+  height: 100%;
+
+  background: #ef493d;
+
+  transform-origin: left;
+
+  animation:
+    hs-welcome-progress
+    1.5s ease-in-out both;
+}
+
+/* =========================================
+   BOTTOM LABEL
+========================================= */
+
+.welcome-bottom-label {
+  position: absolute;
+
+  bottom: max(30px, env(safe-area-inset-bottom));
+  left: 15px;
+  right: 15px;
+
+  text-align: center;
+
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+
+  color: #a5a198;
+
+  animation:
+    hs-welcome-fade
+    0.8s ease 0.3s both;
+}
+
+/* =========================================
+   ANIMATION KEYFRAMES
+========================================= */
+
+/* Logo Slides Up */
+
+@keyframes hs-welcome-logo {
+  from {
+    opacity: 0;
+    transform: translateY(110%) rotate(6deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+}
+
+/* Red Dot Bounce */
+
+@keyframes hs-welcome-dot {
+  from {
+    opacity: 0;
+    transform: scale(0) translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Staggered Text Reveal */
+
+@keyframes hs-welcome-text {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade Animation */
+
+@keyframes hs-welcome-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Progress Line */
+
+@keyframes hs-welcome-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Smooth Full-Screen Exit */
+
+@keyframes hs-welcome-exit {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-101%);
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE WELCOME SCREEN
+========================================= */
+
+@media (max-width: 640px) {
+
+  .welcome-grid {
+    background-size: 40px 40px;
+  }
+
+  .welcome-content {
+    padding: 20px;
+  }
+
+  .welcome-logo {
+    font-size: clamp(85px, 25vw, 135px);
+  }
+
+  .welcome-logo-wrapper {
+    margin: 12px 0;
+  }
+
+  .welcome-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    gap: 8px;
+  }
+
+  .welcome-eyebrow > span {
+    width: 15px;
+  }
+
+  .welcome-name {
+    font-size: clamp(17px, 5vw, 24px);
+  }
+
+  .welcome-role {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+
+  .welcome-top-label {
+    top: 25px;
+    left: 6vw;
+    font-size: 10px;
+  }
+
+  .welcome-bottom-label {
+    font-size: 9px;
+    line-height: 1.7;
+  }
+
+  .welcome-progress {
+    width: 100px;
+    margin-top: 25px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .welcome-screen {
+    display: none;
+  }
+
+  .welcome-screen,
+  .welcome-screen * {
+    animation: none !important;
+  }
+}

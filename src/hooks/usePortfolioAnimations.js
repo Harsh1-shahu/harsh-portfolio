@@ -5,7 +5,10 @@ import Lenis from 'lenis'
 
 gsap.registerPlugin(ScrollTrigger)
 
-export default function usePortfolioAnimations(root) {
+export default function usePortfolioAnimations(
+  root,
+  welcomeDelay = 0
+) {
   useEffect(() => {
 
     // ==========================================
@@ -59,17 +62,25 @@ export default function usePortfolioAnimations(root) {
       // HERO ENTRANCE ANIMATION
       // ========================================
 
-      gsap.from(
-        '.hero-kicker, .hero-title, .hero-bottom',
-        {
-          y: 42,
-          opacity: 0,
-          duration: 1.05,
-          stagger: 0.14,
-          ease: 'power3.out',
-          delay: 0.2,
-        }
-      )
+      const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches
+
+      if (!reducedMotion) {
+        gsap.from(
+          '.hero-kicker, .hero-title, .hero-bottom',
+          {
+            y: 42,
+            opacity: 0,
+            duration: 1.05,
+            stagger: 0.14,
+            ease: 'power3.out',
+
+            // Wait for welcome screen exit
+            delay: welcomeDelay + 0.2,
+          }
+        )
+      }
 
       // ========================================
       // HERO 3D ORBIT PARALLAX
@@ -337,5 +348,5 @@ export default function usePortfolioAnimations(root) {
       lenis.destroy()
     }
 
-  }, [root])
+  }, [root, welcomeDelay])
 }

@@ -1,5 +1,5 @@
 
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, FileText } from 'lucide-react'
 import { profile } from '../data/profile'
 
 import Scene from './Scene'
@@ -96,6 +96,19 @@ export default function Hero() {
             >
               MY EXPERIENCE
               <ArrowUpRight size={18} />
+            </a>
+
+            {/* View Professional Resume */}
+            <a
+              className="hero-action hero-action-resume"
+              href="/Harsh_Shahu_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View my professional resume as PDF"
+            >
+              <FileText size={18} />
+              VIEW CV
+              <ArrowUpRight size={15} />
             </a>
 
           </div>

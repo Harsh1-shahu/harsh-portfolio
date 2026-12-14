@@ -653,4 +653,94 @@ export const projects = [
     description:
       'Contributed to an e-commerce platform focused on responsive design, product presentation and user experience.',
   },
+
+  // ==========================================
+  // PROFESSIONAL PROJECT - HRM
+  // ==========================================
+
+  {
+    number: '07',
+
+    category: 'professional',
+
+    name: 'Human Resource Management (HRM)',
+
+    type: 'Enterprise Application · Workforce Management',
+
+    company: 'NJ Softtech',
+
+    role: 'Frontend Developer',
+
+    stack:
+      'React / TypeScript / Vite / Bootstrap / Redux / Context API / REST APIs',
+
+    image: null,
+
+    screenshots: [],
+
+    url: null,
+
+    features: [
+      'Enterprise-level frontend UI development',
+      'Responsive application layouts using Bootstrap',
+      'Reusable React and TypeScript components',
+      'REST API integration and dynamic data rendering',
+      'Global state management using Redux',
+      'Shared application state using Context API',
+      'Frontend and backend integration',
+    ],
+
+    contribution:
+      'Contributed to frontend UI development, reusable TypeScript components, REST API integration and application state management using Redux and Context API.',
+
+    description:
+      'Contributed to the frontend development of an enterprise Human Resource Management application, focusing on responsive user interfaces, reusable components, API-driven functionality and structured application state management.',
+  },
+
+
+  // ==========================================
+  // PROFESSIONAL PROJECT - CRM
+  // ==========================================
+
+  {
+    number: '08',
+
+    category: 'professional',
+
+    name: 'Customer Relationship Management (CRM)',
+
+    type: 'Enterprise Application · Customer Management',
+
+    company: 'NJ Softtech',
+
+    role: 'Frontend Developer',
+
+    stack:
+      'React / TypeScript / Vite / Bootstrap / Redux / Context API / REST APIs',
+
+    image: null,
+
+    screenshots: [],
+
+    url: null,
+
+    features: [
+      'Responsive enterprise application interfaces',
+      'Reusable React and TypeScript UI components',
+      'Bootstrap-based interface development',
+      'REST API integration and data handling',
+      'Dynamic API-driven content rendering',
+      'Redux-based global state management',
+      'Context API integration',
+      'Frontend functionality and user interactions',
+    ],
+
+    contribution:
+      'Contributed to CRM frontend development, responsive UI components, TypeScript implementation, API integration and centralized application state management.',
+
+    description:
+      'Contributed to the development of a Customer Relationship Management application focused on business workflows, customer management interfaces, API-driven data presentation and consistent frontend functionality.',
+  },
+
 ]
+

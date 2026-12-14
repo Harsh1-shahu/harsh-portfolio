@@ -9,7 +9,7 @@ import { profile } from '../data/profile'
 import ExperienceAnimation from '../Models/ExperienceAnimation'
 
 // Resume URL from public folder
-const resumePDF = '/Harsh_Rajesh_Shahu_Resume.pdf'
+const resumePDF = '/Harsh_Shahu_Resume.pdf'
 
 const careerStages = [
   {

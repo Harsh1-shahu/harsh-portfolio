@@ -6146,3 +6146,93 @@ body {
   }
 }
 
+/* ==========================================
+   HERO RESUME BUTTON
+========================================== */
+
+.recruiter-hero .hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-action-resume {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  min-height: 46px;
+  padding: 12px 18px;
+
+  background: rgba(239, 73, 61, 0.07);
+
+  border: 1px solid rgba(239, 73, 61, 0.5);
+  border-radius: 4px;
+
+  color: #ef493d;
+
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.hero-action-resume svg {
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.hero-action-resume:hover {
+  background: #ef493d;
+  border-color: #ef493d;
+  color: #11110f;
+}
+
+.hero-action-resume:hover svg:last-child {
+  transform: translate(3px, -3px);
+}
+
+.hero-action-resume:focus-visible {
+  outline: 2px solid #ef493d;
+  outline-offset: 4px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 640px) {
+
+  .recruiter-hero .hero-actions {
+    gap: 9px;
+  }
+
+  .hero-action-resume {
+    min-height: 42px;
+    padding: 10px 13px;
+    font-size: 11px;
+    flex: 1 1 100%;
+  }
+
+  .hero-action-resume svg {
+    width: 16px;
+    height: 16px;
+  }
+
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-action-resume,
+  .hero-action-resume svg {
+    transition: none;
+  }
+}

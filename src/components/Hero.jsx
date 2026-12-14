@@ -2,7 +2,7 @@
 import { ArrowDown, ArrowUpRight, FileText } from 'lucide-react'
 import { profile } from '../data/profile'
 
-import Scene from './Scene'
+import HeroSkillOrbit from './HeroSkillOrbit'
 import Particles from '../Utils/Particles'
 
 export default function Hero() {
@@ -15,19 +15,13 @@ export default function Hero() {
       {/* Background Grid */}
       <div className="hero-grid" aria-hidden="true" />
 
-      {/* Animated Particles */}
+      {/* Animated Background Particles */}
       <Particles />
 
-      {/* Three.js Animated Object */}
-      <div className="hero-orbit" aria-hidden="true">
+      {/* Interactive Developer Skill Ecosystem */}
+      <div className="hero-orbit hero-interactive-orbit">
 
-        <Scene />
-
-        <span className="orbit-label">
-          CREATIVE
-          <br />
-          DEVELOPMENT / 2026
-        </span>
+        <HeroSkillOrbit />
 
       </div>
 

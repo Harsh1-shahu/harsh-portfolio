@@ -82,13 +82,10 @@ export default function usePortfolioAnimations(
         )
       }
 
-      // ========================================
-      // HERO 3D ORBIT PARALLAX
-      // ========================================
+      // Subtle parallax for the central 3D object only
 
-      gsap.to('.hero-orbit', {
-        yPercent: -14,
-        rotate: 12,
+      gsap.to('.skill-orbit-core .three-scene', {
+        yPercent: -5,
         ease: 'none',
 
         scrollTrigger: {

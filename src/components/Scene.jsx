@@ -18,6 +18,9 @@ export default function Scene() {
     host.appendChild(renderer.domElement)
 
     const group = new THREE.Group()
+
+    group.scale.setScalar(0.85)
+
     scene.add(group)
 
     const geometry = new THREE.IcosahedronGeometry(2.15, 2)
@@ -35,7 +38,7 @@ export default function Scene() {
 
     const points = new THREE.BufferGeometry()
     const positions = []
-    for (let i = 0; i < 520; i++) {
+    for (let i = 0; i < 120; i++) {
       positions.push((Math.random() - 0.5) * 12, (Math.random() - 0.5) * 8, (Math.random() - 0.5) * 5)
     }
     points.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))

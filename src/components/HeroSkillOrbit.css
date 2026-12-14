@@ -1,0 +1,1264 @@
+
+/* ==========================================
+   INTERACTIVE HERO LAYOUT
+========================================== */
+
+.hero.recruiter-hero:has(.hero-interactive-orbit) {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.08fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+  column-gap: clamp(24px, 4vw, 75px);
+
+  min-height: 100svh;
+  height: auto;
+  max-height: none;
+}
+
+/* Override Previous Orbit Layout */
+
+.hero.recruiter-hero .hero-orbit.hero-interactive-orbit {
+  position: relative;
+
+  grid-column: 2;
+  grid-row: 1;
+
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+
+  width: 100%;
+  max-width: 650px;
+
+  height: auto;
+  min-width: 0;
+
+  justify-self: center;
+  align-self: center;
+
+  opacity: 1;
+  z-index: 4;
+
+  pointer-events: auto;
+}
+
+.hero.recruiter-hero:has(.hero-interactive-orbit)
+.hero-content {
+  grid-column: 1;
+  grid-row: 1;
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* ==========================================
+   SKILL ORBIT CONTAINER
+========================================== */
+
+.skill-orbit-shell {
+  --orbit-red: #ef493d;
+  --orbit-paper: #f0eee6;
+  --orbit-muted: #a6a39c;
+
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+
+  color: var(--orbit-paper);
+}
+
+.skill-orbit-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding-bottom: 12px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+
+  color: var(--orbit-muted);
+}
+
+.skill-orbit-status {
+  width: 6px;
+  height: 6px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: var(--orbit-red);
+
+  box-shadow: 0 0 10px var(--orbit-red);
+
+  animation: hsOrbitPulse 2s ease-in-out infinite;
+}
+
+.skill-orbit-version {
+  margin-left: auto;
+
+  color: var(--orbit-red);
+}
+
+/* ==========================================
+   ORBITAL NETWORK STAGE
+========================================== */
+
+.skill-orbit-stage {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 6 / 5;
+
+  margin: 15px 0;
+}
+
+.skill-orbit-art {
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+}
+
+.skill-orbit-connections {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+}
+
+/* ==========================================
+   DECORATIVE ORBITAL RINGS
+========================================== */
+
+.skill-ring-outer {
+  stroke: rgba(240, 238, 230, 0.17);
+  stroke-width: 1;
+  stroke-dasharray: 2 7;
+}
+
+.skill-ring-middle {
+  stroke: rgba(240, 238, 230, 0.12);
+  stroke-width: 6;
+  stroke-dasharray: 1 5;
+}
+
+.skill-ring-inner {
+  stroke: rgba(239, 73, 61, 0.19);
+  stroke-width: 1;
+}
+
+.skill-ring-progress {
+  stroke: var(--orbit-red);
+  stroke-width: 3;
+  stroke-linecap: round;
+
+  stroke-dasharray: 78 180 24 628;
+
+  transform-box: fill-box;
+  transform-origin: center;
+
+  animation: hsOrbitRotate 25s linear infinite;
+}
+
+.skill-orbit-ellipse {
+  stroke: rgba(240, 238, 230, 0.23);
+  stroke-width: 0.8;
+}
+
+/* ==========================================
+   TECHNOLOGY CONNECTION LINES
+========================================== */
+
+.skill-connection {
+  stroke: rgba(239, 73, 61, 0.19);
+  stroke-width: 1;
+
+  transition:
+    stroke 0.3s ease,
+    stroke-width 0.3s ease;
+}
+
+.skill-connection.is-active {
+  stroke: var(--orbit-red);
+  stroke-width: 1.8;
+
+  stroke-dasharray: 6 5;
+
+  animation: hsOrbitDataFlow 1s linear infinite;
+}
+
+.skill-connection-dot {
+  fill: #a13c34;
+  opacity: 0.7;
+
+  transition:
+    fill 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.skill-connection-dot.is-active {
+  fill: #ffb0a7;
+  opacity: 1;
+
+  filter: drop-shadow(0 0 5px #ef493d);
+
+  animation: hsOrbitPulse 1.8s ease-in-out infinite;
+}
+
+/* ==========================================
+   SMALLER THREE.JS CENTRAL OBJECT
+========================================== */
+
+.skill-orbit-core {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 43%;
+  aspect-ratio: 1;
+
+  transform: translate(-50%, -50%);
+
+  z-index: 2;
+
+  pointer-events: none;
+}
+
+.skill-orbit-core-glow {
+  position: absolute;
+
+  inset: 8%;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(239, 73, 61, 0.13),
+    transparent 72%
+  );
+}
+
+/* Existing Scene Component */
+
+.skill-orbit-core .three-scene {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+}
+
+.skill-orbit-core .three-scene canvas {
+  display: block;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  max-width: 100%;
+}
+
+/* Central Developer Label */
+
+.skill-orbit-core-label {
+  position: absolute;
+
+  top: 69%;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 6px 10px;
+
+  border: 1px solid rgba(239, 73, 61, 0.2);
+  border-radius: 4px;
+
+  background: #11110f;
+
+  color: var(--orbit-red);
+
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  z-index: 3;
+}
+
+/* ==========================================
+   INTERACTIVE TECHNOLOGY NODES
+========================================== */
+
+.skill-orbit-nodes {
+  position: absolute;
+  inset: 0;
+
+  z-index: 5;
+
+  pointer-events: none;
+}
+
+.skill-orbit-node {
+  position: absolute;
+
+  top: var(--node-y);
+  left: var(--node-x);
+
+  transform: translate(-50%, -50%);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 42px;
+  padding: 9px 13px;
+
+  border: 1px solid rgba(239, 73, 61, 0.24);
+  border-radius: 7px;
+
+  background: #151513;
+
+  color: var(--orbit-paper);
+
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(10px, 0.9vw, 14px);
+  font-weight: 700;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+  pointer-events: auto;
+
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.skill-orbit-icon {
+  width: 21px;
+  height: 21px;
+
+  flex-shrink: 0;
+
+  color: var(--skill-color);
+
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+
+/* Selected Skill */
+
+.skill-orbit-node.is-active {
+  border-color: var(--orbit-red);
+
+  background: #211513;
+
+  box-shadow:
+    0 0 20px rgba(239, 73, 61, 0.12),
+    inset 0 0 12px rgba(239, 73, 61, 0.05);
+}
+
+.skill-orbit-node.is-active .skill-orbit-icon {
+  filter: drop-shadow(0 0 5px var(--skill-color));
+}
+
+.skill-orbit-node:focus-visible {
+  outline: 2px solid var(--orbit-red);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  .skill-orbit-node:hover {
+    transform:
+      translate(-50%, -50%)
+      scale(1.06);
+  }
+
+  .skill-orbit-node:hover .skill-orbit-icon {
+    transform: scale(1.12);
+  }
+
+}
+
+/* ==========================================
+   DYNAMIC SKILL INFORMATION PANEL
+========================================== */
+
+.skill-orbit-details {
+  position: relative;
+
+  min-height: 155px;
+
+  padding: 18px 20px;
+
+  border: 1px solid rgba(239, 73, 61, 0.24);
+  border-radius: 6px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(239, 73, 61, 0.045),
+    rgba(255, 255, 255, 0.015)
+  );
+}
+
+/* Decorative Panel Corners */
+
+.skill-orbit-details::before,
+.skill-orbit-details::after {
+  content: "";
+
+  position: absolute;
+
+  width: 13px;
+  height: 13px;
+
+  pointer-events: none;
+}
+
+.skill-orbit-details::before {
+  top: -1px;
+  left: -1px;
+
+  border-top: 2px solid var(--orbit-red);
+  border-left: 2px solid var(--orbit-red);
+
+  border-top-left-radius: 6px;
+}
+
+.skill-orbit-details::after {
+  bottom: -1px;
+  right: -1px;
+
+  border-bottom: 2px solid var(--orbit-red);
+  border-right: 2px solid var(--orbit-red);
+
+  border-bottom-right-radius: 6px;
+}
+
+.skill-orbit-details-header {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+
+  color: var(--orbit-red);
+}
+
+.skill-orbit-detail-dot {
+  width: 5px;
+  height: 5px;
+
+  flex-shrink: 0;
+
+  background: var(--orbit-red);
+  border-radius: 50%;
+}
+
+.skill-orbit-detail-index {
+  margin-left: auto;
+  color: var(--orbit-muted);
+}
+
+.skill-orbit-details-content {
+  min-height: 76px;
+
+  animation: hsSkillReveal 0.35s ease both;
+}
+
+.skill-orbit-details-content h3 {
+  margin: 9px 0 5px;
+
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 800;
+
+  line-height: 1.3;
+  letter-spacing: -0.04em;
+
+  color: var(--orbit-paper);
+}
+
+.skill-orbit-details-content h3 span {
+  color: var(--orbit-red);
+}
+
+.skill-orbit-details-content p {
+  margin: 0;
+
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.65;
+
+  color: #b9b6ae;
+}
+
+.skill-orbit-explore {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+
+  margin-top: 12px;
+
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  font-weight: 500;
+
+  color: var(--orbit-red);
+
+  transition: color 0.25s ease;
+}
+
+.skill-orbit-explore:hover {
+  color: var(--orbit-paper);
+}
+
+/* ==========================================
+   PROFESSIONAL CAREER STATISTICS
+========================================== */
+
+.skill-orbit-stats {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  margin-top: 22px;
+  padding: 15px 0;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.skill-orbit-stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 0 8px;
+
+  text-align: center;
+}
+
+.skill-orbit-stats > div:not(:last-child) {
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.skill-orbit-stats strong {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(23px, 2.2vw, 34px);
+  font-weight: 800;
+
+  line-height: 1;
+  letter-spacing: -0.045em;
+
+  color: var(--orbit-paper);
+}
+
+.skill-orbit-stats strong span {
+  margin-left: 3px;
+
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+
+  color: var(--orbit-red);
+}
+
+.skill-orbit-stats small {
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  font-weight: 500;
+
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+
+  color: var(--orbit-muted);
+}
+
+.skill-orbit-footer {
+  margin: 13px 0 0;
+
+  text-align: center;
+
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+
+  color: var(--orbit-muted);
+}
+
+.skill-orbit-footer span {
+  color: var(--orbit-red);
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes hsOrbitRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hsOrbitPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes hsOrbitDataFlow {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+@keyframes hsSkillReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   SMALL DESKTOP / LAPTOP
+========================================== */
+
+@media (min-width: 1025px) and (max-height: 850px) {
+
+  .skill-orbit-shell {
+    max-width: 490px;
+
+    margin-inline: auto;
+  }
+
+  .skill-orbit-stage {
+    margin: 8px 0;
+  }
+
+  .skill-orbit-details {
+    min-height: 140px;
+    padding: 13px 16px;
+  }
+
+  .skill-orbit-stats {
+    margin-top: 14px;
+    padding: 12px 0;
+  }
+
+}
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+========================================== */
+
+@media (max-width: 1024px) {
+
+  .hero.recruiter-hero:has(.hero-interactive-orbit) {
+    grid-template-columns: minmax(0, 1fr);
+
+    row-gap: 35px;
+
+    min-height: 100svh;
+    height: auto;
+    max-height: none;
+
+    padding-bottom: 80px;
+  }
+
+  .hero.recruiter-hero:has(.hero-interactive-orbit)
+  .hero-content {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .hero.recruiter-hero .hero-orbit.hero-interactive-orbit {
+    grid-column: 1;
+    grid-row: 2;
+
+    width: 100%;
+    max-width: 560px;
+  }
+
+  .skill-orbit-node {
+    font-size: 13px;
+  }
+
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 640px) {
+
+  .hero.recruiter-hero:has(.hero-interactive-orbit) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 30px;
+
+    height: auto;
+    max-height: none;
+
+    padding-bottom: 75px;
+  }
+
+  .hero.recruiter-hero:has(.hero-interactive-orbit)
+  .hero-content {
+    order: 1;
+  }
+
+  .hero.recruiter-hero .hero-orbit.hero-interactive-orbit {
+    order: 2;
+
+    position: relative;
+
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+
+    width: 100%;
+    max-width: 430px;
+
+    height: auto;
+
+    opacity: 1;
+
+    margin-inline: auto;
+  }
+
+  .skill-orbit-heading {
+    font-size: 9px;
+  }
+
+  .skill-orbit-node {
+    min-height: 35px;
+
+    padding: 7px 9px;
+    gap: 5px;
+
+    font-size: 10px;
+  }
+
+  .skill-orbit-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .skill-orbit-core {
+    width: 39%;
+  }
+
+  .skill-orbit-core-label {
+    padding: 4px 6px;
+
+    font-size: 8px;
+  }
+
+  .skill-orbit-core-label svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .skill-orbit-details {
+    min-height: 155px;
+
+    padding: 15px;
+  }
+
+  .skill-orbit-details-header {
+    font-size: 9px;
+  }
+
+  .skill-orbit-details-content p {
+    font-size: 12px;
+  }
+
+  .skill-orbit-stats {
+    margin-top: 16px;
+  }
+
+  .skill-orbit-stats strong {
+    font-size: 26px;
+  }
+
+  .skill-orbit-stats small {
+    font-size: 8px;
+  }
+
+  .skill-orbit-footer {
+    font-size: 8px;
+    line-height: 1.7;
+  }
+
+}
+
+/* ==========================================
+   COMPACT MOBILE SCREENS
+========================================== */
+
+@media (max-width: 380px) {
+
+  .skill-orbit-stage {
+    aspect-ratio: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+  }
+
+  .skill-orbit-art {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 6 / 4;
+  }
+
+  .skill-connection,
+  .skill-connection-dot {
+    display: none;
+  }
+
+  .skill-orbit-nodes {
+    position: static;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+  }
+
+  .skill-orbit-node {
+    position: static;
+
+    transform: none;
+
+    width: 100%;
+    min-height: 44px;
+
+    font-size: 12px;
+  }
+
+  .skill-orbit-node:hover {
+    transform: none;
+  }
+
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .skill-orbit-shell *,
+  .skill-orbit-shell *::before,
+  .skill-orbit-shell *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}
+
+
+/* ==========================================
+   RESTORE HERO BACKGROUND PARTICLES
+========================================== */
+
+.hero.recruiter-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero.recruiter-hero > .hero-grid {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero.recruiter-hero > .hero-particles {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  opacity: 1;
+  z-index: 1;
+
+  pointer-events: none;
+}
+
+.hero.recruiter-hero > .hero-content {
+  z-index: 3;
+}
+
+.hero.recruiter-hero > .hero-index {
+  z-index: 5;
+}
+
+/* ==========================================
+   MOBILE BACKGROUND SKILL ORBIT
+========================================== */
+
+@media (max-width: 768px) {
+
+  .hero.recruiter-hero:has(.hero-interactive-orbit) {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: stretch;
+    justify-content: center;
+
+    gap: 0;
+
+    min-height: 100svh;
+    height: auto;
+    max-height: none;
+
+    padding-bottom: 75px;
+
+    overflow: hidden;
+  }
+
+  /* Move rotating object behind Hero content */
+
+  .hero.recruiter-hero
+  .hero-orbit.hero-interactive-orbit {
+    position: absolute;
+
+    top: clamp(85px, 15%, 145px);
+    right: -20%;
+    bottom: auto;
+    left: auto;
+
+    width: min(100vw, 460px);
+    max-width: none;
+
+    height: auto;
+
+    margin: 0;
+
+    opacity: 0.35;
+
+    z-index: 2;
+
+    pointer-events: none;
+  }
+
+  /* Restore compact circular stage */
+
+  .hero-interactive-orbit .skill-orbit-shell {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .hero-interactive-orbit .skill-orbit-stage {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    margin: 0;
+  }
+
+  .hero-interactive-orbit .skill-orbit-art {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    aspect-ratio: auto;
+
+    pointer-events: none;
+  }
+
+  /* Rotating sphere becomes background decoration */
+
+  .hero-interactive-orbit .skill-orbit-core {
+    width: 68%;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+  }
+
+  .hero-interactive-orbit .skill-orbit-core-glow {
+    background: radial-gradient(
+      circle,
+      rgba(239, 73, 61, 0.15),
+      transparent 72%
+    );
+  }
+
+  /* Remove extra mobile content */
+
+  .hero-interactive-orbit .skill-orbit-nodes,
+  .hero-interactive-orbit .skill-orbit-core-label,
+  .hero-interactive-orbit .skill-connection,
+  .hero-interactive-orbit .skill-connection-dot {
+    display: none;
+  }
+
+  /* Keep Hero content above the rotating object */
+
+  .hero.recruiter-hero:has(.hero-interactive-orbit)
+  > .hero-content {
+    position: relative;
+
+    order: 1;
+
+    width: 100%;
+    min-width: 0;
+
+    z-index: 3;
+  }
+
+  /* Keep text readable over the background */
+
+  .recruiter-hero .hero-title,
+  .recruiter-hero .hero-name {
+    text-shadow: 0 2px 15px rgba(0, 0, 0, 0.65);
+  }
+
+  .recruiter-hero .hero-summary {
+    position: relative;
+    z-index: 3;
+  }
+
+}
+
+/* ==========================================
+   COMPACT MOBILE HERO BUTTONS
+========================================== */
+
+@media (max-width: 640px) {
+
+  .hero.recruiter-hero .hero-actions {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+
+    width: 100%;
+    max-width: 420px;
+
+    margin-top: 20px;
+  }
+
+  .hero.recruiter-hero
+  .hero-actions > .hero-action {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    min-height: 44px;
+
+    padding: 11px 9px;
+
+    font-size: clamp(10px, 2.7vw, 12px);
+
+    white-space: nowrap;
+  }
+
+  .hero.recruiter-hero .hero-action-primary {
+    grid-column: 1 / -1;
+  }
+
+  .hero.recruiter-hero .hero-action svg {
+    width: 15px;
+    height: 15px;
+
+    flex-shrink: 0;
+  }
+
+}
+
+/* Very small mobile screens */
+
+@media (max-width: 380px) {
+
+  .hero.recruiter-hero
+  .hero-orbit.hero-interactive-orbit {
+    width: 105vw;
+
+    top: 100px;
+    right: -28%;
+
+    opacity: 0.28;
+  }
+
+}
+
+
+/* ==========================================
+   ALL TECHNOLOGY NODES ACTIVE
+========================================== */
+
+@media (min-width: 769px) {
+
+  /* Highlight all technology buttons */
+
+  .hero-interactive-orbit .skill-orbit-node {
+    border-color: rgba(239, 73, 61, 0.65);
+
+    background: #1c1513;
+
+    box-shadow:
+      0 0 15px rgba(239, 73, 61, 0.1),
+      inset 0 0 12px rgba(239, 73, 61, 0.04);
+  }
+
+  /* Glow all technology icons */
+
+  .hero-interactive-orbit .skill-orbit-icon {
+    filter: drop-shadow(
+      0 0 5px var(--skill-color)
+    );
+  }
+
+  /* Animate all connection lines */
+
+  .hero-interactive-orbit .skill-connection {
+    stroke: #ef493d;
+    stroke-width: 1.6;
+    stroke-opacity: 0.75;
+
+    stroke-dasharray: 6 5;
+
+    animation: hsOrbitDataFlow 1.5s linear infinite;
+  }
+
+  /* Highlight all connection dots */
+
+  .hero-interactive-orbit .skill-connection-dot {
+    fill: #ffb0a7;
+    opacity: 1;
+
+    filter: drop-shadow(0 0 5px #ef493d);
+
+    animation: hsOrbitPulse 1.8s ease-in-out infinite;
+  }
+
+  /* Stronger highlight on hovered skill */
+
+  .hero-interactive-orbit .skill-orbit-node:hover,
+  .hero-interactive-orbit .skill-orbit-node:focus-visible {
+    border-color: #ff6559;
+
+    background: #291816;
+
+    box-shadow:
+      0 0 25px rgba(239, 73, 61, 0.25),
+      inset 0 0 15px rgba(239, 73, 61, 0.08);
+
+    z-index: 10;
+  }
+
+  /* Stronger connection for selected skill */
+
+  .hero-interactive-orbit .skill-connection.is-active {
+    stroke: #ff8a80;
+    stroke-width: 2;
+    stroke-opacity: 1;
+
+    animation-duration: 0.8s;
+  }
+
+}
+
+/* ==========================================
+   STAGGERED DATA FLOW ANIMATION
+========================================== */
+
+.skill-orbit-connections > g:nth-of-type(2n)
+.skill-connection {
+  animation-delay: -0.4s;
+}
+
+.skill-orbit-connections > g:nth-of-type(3n)
+.skill-connection {
+  animation-delay: -0.8s;
+}
+
+.skill-orbit-connections > g:nth-of-type(2n)
+.skill-connection-dot {
+  animation-delay: -0.6s;
+}

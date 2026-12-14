@@ -1,11 +1,12 @@
 
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef } from 'react'
+import './ProfessionalProject.css'
 
 import {
-  ArrowUpRight,
   BriefcaseBusiness,
+  Check,
+  CodeXml,
   LockKeyhole,
-  Monitor,
 } from 'lucide-react'
 
 import gsap from 'gsap'
@@ -13,13 +14,13 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-export default function ProfessionalProjectCard({ project, onOpen }) {
+export default function ProfessionalProjectCard({ project }) {
   const cardRef = useRef(null)
 
-  const [failedImage, setFailedImage] = useState(null)
-
-  const hasImage =
-    Boolean(project.image) && failedImage !== project.image
+  const technologies = (project.stack || '')
+    .split('/')
+    .map((tech) => tech.trim())
+    .filter(Boolean)
 
   // ==========================================
   // SCROLL BASED ENTRANCE ANIMATION
@@ -65,147 +66,142 @@ export default function ProfessionalProjectCard({ project, onOpen }) {
   return (
     <article
       ref={cardRef}
-      className="professional-showcase-item"
+      className="professional-text-card"
     >
 
-      {/* ====================================
-          PROJECT VISUAL
-      ==================================== */}
+      {/* Project Header */}
 
-      <button
-        type="button"
-        className="professional-visual project-modal-trigger"
-        onClick={onOpen}
-        aria-label={`View ${project.name} project details`}
-        aria-haspopup="dialog"
-      >
+      <div className="professional-text-header">
 
-        {/* Project Screenshot */}
-        {hasImage ? (
-          <img
-            src={project.image}
-            alt={`${project.name} project preview`}
-            className="professional-image"
-            loading="lazy"
-            decoding="async"
-            onError={() => setFailedImage(project.image)}
-          />
-        ) : (
-
-          /* Placeholder when image is unavailable */
-
-          <div className="professional-placeholder">
-
-            <div className="professional-visual-grid" />
-
-            <div className="professional-visual-ring" />
-
-            <div className="professional-placeholder-content">
-
-              <Monitor size={48} strokeWidth={1.2} />
-
-              <span>{project.type}</span>
-
-              <h4>{project.name}</h4>
-
-              <small>ILLUSTRATIVE PROJECT VISUAL</small>
-
-            </div>
-
-          </div>
-        )}
-
-        {/* Dark Gradient Overlay */}
-        <div className="professional-visual-overlay" />
-
-        {/* Project Number */}
-        <span className="professional-visual-number">
+        <span className="professional-text-number">
           {project.number}
         </span>
 
-        {/* Project Category */}
-        <span className="professional-visual-label">
-          <BriefcaseBusiness size={13} />
-          PROFESSIONAL PROJECT
+        <span className="professional-text-company">
+
+          <BriefcaseBusiness
+            size={15}
+            aria-hidden="true"
+          />
+
+          {project.company}
+
         </span>
 
-        {/* Project details arrow */}
-        <span className="professional-visual-arrow">
-          <ArrowUpRight size={23} />
-        </span>
+      </div>
 
-        {/* Bottom Image Label */}
-        <span className="professional-visual-caption">
-          SELECTED WORK — {project.number}
-        </span>
+      {/* Project Title & Overview */}
 
-      </button>
+      <div className="professional-text-heading">
 
-      {/* ====================================
-          PROJECT INFORMATION
-      ==================================== */}
+        <p className="professional-text-category">
+          {project.type}
+        </p>
 
-      <div className="professional-info">
+        <h3>
+          {project.name}<span>.</span>
+        </h3>
 
-        <div className="professional-company-line">
-          <span className="red-line" />
-          {project.company} · {project.role}
-        </div>
-
-        <div className="professional-title-row">
-
-          <div>
-            <h3><button type="button" className="project-title-trigger" onClick={onOpen} aria-haspopup="dialog">{project.name}</button></h3>
-            <p>{project.type}</p>
-          </div>
-
-          <button
-            type="button"
-            className="professional-live-link project-modal-trigger"
-            onClick={onOpen}
-            aria-haspopup="dialog"
-            aria-label={`View ${project.name} project details`}
-          >
-            <ArrowUpRight size={22} />
-          </button>
-
-        </div>
-
-        <p className="professional-summary">
+        <p className="professional-text-description">
           {project.description}
         </p>
 
-        {/* My Individual Contribution */}
+      </div>
 
-        <div className="professional-role-info">
+      {/* Professional Role */}
 
-          <h4>MY CONTRIBUTION</h4>
+      <div className="professional-text-role">
 
-          <p>{project.contribution}</p>
+        <p className="professional-text-label">
+          MY ROLE
+        </p>
+
+        <h4>{project.role}</h4>
+
+      </div>
+
+      {/* Individual Development Contributions */}
+
+      <div className="professional-text-contributions">
+
+        <p className="professional-text-label">
+          KEY CONTRIBUTIONS
+        </p>
+
+        {project.features?.length > 0 ? (
+
+          <ul>
+
+            {project.features.map((feature) => (
+
+              <li key={feature}>
+
+                <Check
+                  size={16}
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
+
+                <span>{feature}</span>
+
+              </li>
+
+            ))}
+
+          </ul>
+
+        ) : (
+
+          <p className="professional-text-description">
+            {project.contribution}
+          </p>
+
+        )}
+
+      </div>
+
+      {/* Technology Stack */}
+
+      <div className="professional-text-technologies">
+
+        <p className="professional-text-label">
+
+          <CodeXml
+            size={16}
+            aria-hidden="true"
+          />
+
+          TECHNOLOGIES USED
+
+        </p>
+
+        <div className="professional-text-tags">
+
+          {technologies.map((tech) => (
+
+            <span key={tech}>
+              {tech}
+            </span>
+
+          ))}
 
         </div>
 
-        {/* Technology Stack */}
+      </div>
 
-        <div className="professional-tech-stack">
+      {/* Professional Ownership Information */}
 
-          <span className="stack-highlight">
-            {project.stack}
-          </span>
+      <div className="professional-text-ownership">
 
-        </div>
+        <LockKeyhole
+          size={14}
+          strokeWidth={1.8}
+          aria-hidden="true"
+        />
 
-        {/* Company Ownership */}
-
-        <div className="professional-ownership">
-
-          <LockKeyhole size={14} />
-
-          <span>
-            Professional contribution · Source code not shared
-          </span>
-
-        </div>
+        <span>
+          Professional contribution · Proprietary assets not shared
+        </span>
 
       </div>
 

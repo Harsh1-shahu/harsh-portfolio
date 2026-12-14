@@ -5960,3 +5960,189 @@ body {
     animation: none !important;
   }
 }
+
+
+
+/* ==========================================
+   ASYMMETRIC PERSONAL PROJECT SHOWCASE
+   Desktop Only
+========================================== */
+
+@media (min-width: 1025px) {
+
+  /* Personal Projects Grid */
+
+  .projects-grid {
+    display: grid;
+
+    grid-template-columns:
+      repeat(12, minmax(0, 1fr));
+
+    column-gap: clamp(22px, 3vw, 48px);
+    row-gap: clamp(50px, 6vw, 90px);
+
+    align-items: start;
+
+    width: 100%;
+  }
+
+  /* Reset Existing Project-Wide Layout */
+
+  .projects-grid > .project-card {
+    grid-column: span 6;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+
+    --personal-visual-ratio: 4 / 3;
+  }
+
+  /* Large Projects — 01, 03, 05... */
+
+  .projects-grid > .project-card:nth-child(odd) {
+    grid-column: span 8;
+
+    --personal-visual-ratio: 16 / 10;
+  }
+
+  /* Small Projects — 02, 04, 06... */
+
+  .projects-grid > .project-card:nth-child(even) {
+    grid-column: span 4;
+
+    margin-top: 65px;
+
+    --personal-visual-ratio: 4 / 3;
+  }
+
+  /* Centre Last Project If Unpaired */
+
+  .projects-grid > .project-card:last-child:nth-child(odd) {
+    grid-column: 3 / span 8;
+    margin-top: 0;
+  }
+
+  /* Responsive Image Containers */
+
+  .projects-grid .project-card .project-image {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    aspect-ratio: var(--personal-visual-ratio);
+
+    overflow: hidden;
+
+    border-radius: 5px;
+    border: 1px solid rgba(23, 23, 21, 0.12);
+
+    background: #e5dfd6;
+  }
+
+  /* Preserve Complete Project Mockups */
+
+  .projects-grid .project-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+  }
+
+  /* Aquascapes Cover Image */
+
+  .projects-grid > .project-card:first-child
+  .project-image img {
+    object-fit: cover;
+  }
+
+  /* Portrait Mockup — Rasoi */
+
+  .projects-grid > .project-card:nth-child(4) {
+    --personal-visual-ratio: 4 / 5;
+  }
+
+  /* Project Information */
+
+  .projects-grid .project-meta {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    margin-top: 16px;
+    padding-top: 18px;
+  }
+
+  .projects-grid .project-meta > div {
+    min-width: 0;
+  }
+
+  .projects-grid .project-meta h3 {
+    font-size: clamp(24px, 2.3vw, 34px);
+
+    line-height: 1.25;
+    font-weight: 800;
+  }
+
+  /* Small Card Information Layout */
+
+  .projects-grid > .project-card:nth-child(even)
+  .project-meta {
+    flex-direction: column;
+
+    gap: 12px;
+  }
+
+  .projects-grid > .project-card:nth-child(even)
+  .project-meta h3 {
+    font-size: clamp(22px, 2vw, 29px);
+  }
+
+  /* Technology Stack */
+
+  .projects-grid > .project-card:nth-child(even)
+  .project-stack-text {
+    display: block;
+
+    text-align: left;
+
+    max-width: 100%;
+    margin-top: 0;
+
+    overflow-wrap: anywhere;
+  }
+
+  /* Project Description */
+
+  .projects-grid .project-description {
+    max-width: 100%;
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    margin-top: 14px;
+  }
+
+  /* Compact Small Card Description */
+
+  .projects-grid > .project-card:nth-child(even)
+  .project-description {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  /* Project Details Button */
+
+  .projects-grid .project-detail-link {
+    margin-top: 15px;
+  }
+}
+

@@ -1,4 +1,3 @@
-
 import { ArrowUpRight } from 'lucide-react'
 import { skillGroups } from '../data/skillGroups'
 import SkillIcons from '../Utils/SkillIcons'
@@ -9,10 +8,8 @@ export default function Skills() {
       id="skills"
       className="skills-section dark-section"
     >
-
-      {/* Skills Section Heading */}
+      {/* Section Heading */}
       <div className="section-heading reveal">
-
         <div>
           <p className="eyebrow">
             <span className="red-line" />
@@ -26,24 +23,23 @@ export default function Skills() {
         </div>
 
         <p>
-          From the first component to the final API
-          request, I enjoy working across the stack
-          and learning the tools that make the web
-          better.
+          Combining full-stack development,
+          creative technologies and AI-assisted
+          workflows to build modern, efficient
+          and thoughtfully crafted digital
+          experiences.
         </p>
-
       </div>
 
-      {/* Existing Skills Content */}
+      {/* Development and AI Skills */}
       <div className="skills-list">
-
         {skillGroups.map((group, i) => (
           <div
             className="skill-row"
             key={group.title}
           >
             <span className="skill-index">
-              0{i + 1}
+              {String(i + 1).padStart(2, '0')}
             </span>
 
             <h3>{group.title}</h3>
@@ -53,12 +49,10 @@ export default function Skills() {
             <ArrowUpRight className="skill-arrow" />
           </div>
         ))}
-
       </div>
 
-      {/* New Animated Technology Icons */}
+      {/* Development Technologies and AI Tools */}
       <SkillIcons />
-
     </section>
   )
 }

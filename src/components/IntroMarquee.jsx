@@ -5,12 +5,12 @@ import { Pause, Play } from 'lucide-react'
 const marqueeItems = [
   'FULL-STACK DEVELOPMENT',
   'MERN STACK',
-  'CREATIVE DEVELOPMENT',
-  'RESPONSIVE DESIGN',
-  'INTERACTIVE EXPERIENCES',
-  'API INTEGRATION',
-  'AI INTEGRATION',
   'MODERN WEB TECHNOLOGIES',
+  'AI INTEGRATION',
+  'AI-ASSISTED DEVELOPMENT',
+  'PROMPT ENGINEERING',
+  'RESPONSIVE DESIGN',
+  'API INTEGRATION',
   'PROBLEM SOLVING',
 ]
 
@@ -23,9 +23,8 @@ export default function IntroMarquee() {
       <div className="intro-marquee-band">
 
         <div
-          className={`intro-marquee-track ${
-            isPaused ? 'marquee-paused' : ''
-          }`}
+          className={`intro-marquee-track ${isPaused ? 'marquee-paused' : ''
+            }`}
         >
 
           {/* Original and duplicate groups

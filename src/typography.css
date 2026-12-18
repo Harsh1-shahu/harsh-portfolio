@@ -3970,8 +3970,8 @@ body {
 .intro-marquee-band {
   position: relative;
 
-  width: 104%;
-  margin-left: -2%;
+  width: 100%;
+  margin-left: 0;
 
   padding: 20px 0;
 
@@ -3980,12 +3980,11 @@ body {
   border-top: 2px solid #bd3027;
   border-bottom: 2px solid #bd3027;
 
-  transform: rotate(-1.6deg);
+  transform: none;
 
   overflow: hidden;
 
-  box-shadow:
-    0 8px 20px rgba(23, 23, 21, 0.12);
+  box-shadow: 0 8px 20px rgba(23, 23, 21, 0.12);
 }
 
 /* =========================================
@@ -4013,7 +4012,7 @@ body {
 
   flex-shrink: 0;
 
-  min-width: 104vw;
+  min-width: 100vw;
 
   gap: 28px;
   padding-right: 28px;
@@ -4176,7 +4175,7 @@ body {
   .intro-marquee-band {
     padding: 13px 0;
 
-    transform: rotate(-1.8deg);
+    transform: none;
 
     border-top-width: 1px;
     border-bottom-width: 1px;
@@ -5482,8 +5481,8 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
 
-  .portfolio-layout > main > .work-section,
-  .portfolio-layout > main > .experience-section {
+  .portfolio-layout>main>.work-section,
+  .portfolio-layout>main>.experience-section {
     position: relative;
 
     overflow: hidden;
@@ -5546,11 +5545,7 @@ body {
   overscroll-behavior: contain;
 
   animation:
-    hs-welcome-exit
-    0.75s
-    cubic-bezier(0.76, 0, 0.24, 1)
-    1.65s
-    both;
+    hs-welcome-exit 0.75s cubic-bezier(0.76, 0, 0.24, 1) 1.65s both;
 }
 
 /* =========================================
@@ -5562,24 +5557,18 @@ body {
   inset: 0;
 
   background-image:
-    linear-gradient(
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px,
+      transparent 1px),
+    linear-gradient(90deg,
       rgba(255, 255, 255, 0.045) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.045) 1px,
-      transparent 1px
-    );
+      transparent 1px);
 
   background-size: 65px 65px;
 
   mask-image:
-    radial-gradient(
-      ellipse at center,
+    radial-gradient(ellipse at center,
       black,
-      transparent 75%
-    );
+      transparent 75%);
 
   pointer-events: none;
 }
@@ -5597,11 +5586,9 @@ body {
 
   transform: translate(-50%, -50%);
 
-  background: radial-gradient(
-    circle,
-    rgba(239, 73, 61, 0.07),
-    transparent 65%
-  );
+  background: radial-gradient(circle,
+      rgba(239, 73, 61, 0.07),
+      transparent 65%);
 
   pointer-events: none;
 }
@@ -5667,7 +5654,7 @@ body {
   animation: hs-welcome-text 0.65s ease both;
 }
 
-.welcome-eyebrow > span {
+.welcome-eyebrow>span {
   width: 24px;
   height: 1px;
 
@@ -5695,10 +5682,7 @@ body {
   color: #f0eee6;
 
   animation:
-    hs-welcome-logo
-    0.85s
-    cubic-bezier(0.22, 1, 0.36, 1)
-    both;
+    hs-welcome-logo 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Red Logo Dot */
@@ -5709,11 +5693,7 @@ body {
   color: #ef493d;
 
   animation:
-    hs-welcome-dot
-    0.5s
-    cubic-bezier(0.34, 1.56, 0.64, 1)
-    0.45s
-    both;
+    hs-welcome-dot 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s both;
 }
 
 /* =========================================
@@ -5732,8 +5712,7 @@ body {
   color: #f0eee6;
 
   animation:
-    hs-welcome-text
-    0.65s ease 0.3s both;
+    hs-welcome-text 0.65s ease 0.3s both;
 }
 
 .welcome-role {
@@ -5747,8 +5726,7 @@ body {
   color: #a5a198;
 
   animation:
-    hs-welcome-text
-    0.65s ease 0.45s both;
+    hs-welcome-text 0.65s ease 0.45s both;
 }
 
 /* =========================================
@@ -5776,8 +5754,7 @@ body {
   transform-origin: left;
 
   animation:
-    hs-welcome-progress
-    1.5s ease-in-out both;
+    hs-welcome-progress 1.5s ease-in-out both;
 }
 
 /* =========================================
@@ -5801,8 +5778,7 @@ body {
   color: #a5a198;
 
   animation:
-    hs-welcome-fade
-    0.8s ease 0.3s both;
+    hs-welcome-fade 0.8s ease 0.3s both;
 }
 
 /* =========================================
@@ -5915,7 +5891,7 @@ body {
     gap: 8px;
   }
 
-  .welcome-eyebrow > span {
+  .welcome-eyebrow>span {
     width: 15px;
   }
 
@@ -5988,7 +5964,7 @@ body {
 
   /* Reset Existing Project-Wide Layout */
 
-  .projects-grid > .project-card {
+  .projects-grid>.project-card {
     grid-column: span 6;
 
     width: 100%;
@@ -6001,7 +5977,7 @@ body {
 
   /* Large Projects — 01, 03, 05... */
 
-  .projects-grid > .project-card:nth-child(odd) {
+  .projects-grid>.project-card:nth-child(odd) {
     grid-column: span 8;
 
     --personal-visual-ratio: 16 / 10;
@@ -6009,7 +5985,7 @@ body {
 
   /* Small Projects — 02, 04, 06... */
 
-  .projects-grid > .project-card:nth-child(even) {
+  .projects-grid>.project-card:nth-child(even) {
     grid-column: span 4;
 
     margin-top: 65px;
@@ -6019,7 +5995,7 @@ body {
 
   /* Centre Last Project If Unpaired */
 
-  .projects-grid > .project-card:last-child:nth-child(odd) {
+  .projects-grid>.project-card:last-child:nth-child(odd) {
     grid-column: 3 / span 8;
     margin-top: 0;
   }
@@ -6056,14 +6032,13 @@ body {
 
   /* Aquascapes Cover Image */
 
-  .projects-grid > .project-card:first-child
-  .project-image img {
+  .projects-grid>.project-card:first-child .project-image img {
     object-fit: cover;
   }
 
   /* Portrait Mockup — Rasoi */
 
-  .projects-grid > .project-card:nth-child(4) {
+  .projects-grid>.project-card:nth-child(4) {
     --personal-visual-ratio: 4 / 5;
   }
 
@@ -6081,7 +6056,7 @@ body {
     padding-top: 18px;
   }
 
-  .projects-grid .project-meta > div {
+  .projects-grid .project-meta>div {
     min-width: 0;
   }
 
@@ -6094,22 +6069,19 @@ body {
 
   /* Small Card Information Layout */
 
-  .projects-grid > .project-card:nth-child(even)
-  .project-meta {
+  .projects-grid>.project-card:nth-child(even) .project-meta {
     flex-direction: column;
 
     gap: 12px;
   }
 
-  .projects-grid > .project-card:nth-child(even)
-  .project-meta h3 {
+  .projects-grid>.project-card:nth-child(even) .project-meta h3 {
     font-size: clamp(22px, 2vw, 29px);
   }
 
   /* Technology Stack */
 
-  .projects-grid > .project-card:nth-child(even)
-  .project-stack-text {
+  .projects-grid>.project-card:nth-child(even) .project-stack-text {
     display: block;
 
     text-align: left;
@@ -6133,8 +6105,7 @@ body {
 
   /* Compact Small Card Description */
 
-  .projects-grid > .project-card:nth-child(even)
-  .project-description {
+  .projects-grid>.project-card:nth-child(even) .project-description {
     font-size: 14px;
     line-height: 1.75;
   }
@@ -6231,6 +6202,7 @@ body {
 /* Reduced Motion */
 
 @media (prefers-reduced-motion: reduce) {
+
   .hero-action-resume,
   .hero-action-resume svg {
     transition: none;

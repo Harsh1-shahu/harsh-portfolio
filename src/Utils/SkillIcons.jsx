@@ -15,8 +15,11 @@ import {
     SiExpress,
     SiMongodb,
     SiNextdotjs,
+    SiClaude,
+    SiGooglegemini,
+    SiGithubcopilot,
 } from 'react-icons/si'
-
+import { RiOpenaiFill } from 'react-icons/ri'
 
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -25,6 +28,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 // Technology icons configuration
 const technologies = [
+    // FRONTEND
     {
         name: 'HTML5',
         icon: FaHtml5,
@@ -55,6 +59,8 @@ const technologies = [
         icon: FaBootstrap,
         color: '#7952B3',
     },
+
+    // BACKEND
     {
         name: 'Node.js',
         icon: FaNodeJs,
@@ -74,6 +80,28 @@ const technologies = [
         name: 'Next.js',
         icon: SiNextdotjs,
         color: '#FFFFFF',
+    },
+
+    // AI DEVELOPMENT TOOLS
+    {
+        name: 'ChatGPT',
+        icon: RiOpenaiFill,
+        color: '#FFFFFF',
+    },
+    {
+        name: 'Claude',
+        icon: SiClaude,
+        color: '#D97757',
+    },
+    {
+        name: 'Google Gemini',
+        icon: SiGooglegemini,
+        color: '#8E9EFF',
+    },
+    {
+        name: 'GitHub Copilot',
+        icon: SiGithubcopilot,
+        color: '#B6A1FF',
     },
 ]
 
@@ -149,10 +177,9 @@ export default function SkillIcons() {
 
             {/* Technology Heading */}
             <div className="technology-heading">
-
                 <p className="eyebrow">
                     <span className="red-line" />
-                    CORE TECHNOLOGIES
+                    DEVELOPMENT STACK & AI TOOLS
                 </p>
 
                 <h3>
@@ -160,11 +187,11 @@ export default function SkillIcons() {
                 </h3>
 
                 <p className="technology-description">
-                    The core technologies behind my
-                    modern, responsive and interactive
-                    web experiences.
+                    A combination of modern development
+                    technologies and AI-powered tools that
+                    help me design, develop, debug and
+                    deliver digital experiences.
                 </p>
-
             </div>
 
             {/* Technology Icons */}
